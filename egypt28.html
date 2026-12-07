@@ -31,7 +31,7 @@ body{font:17px/1.85 'Chiron GoRound TC',sans-serif;background:var(--bg-main);col
 .badge{padding:.1rem .75rem;border-radius:999px;font-size:15px;font-weight:700;display:inline-block}
 .tag{background:var(--terra);color:#fff;border-radius:999px;padding:0 .6rem;font-size:14px}
 .chk{display:inline-flex;gap:.4rem;align-items:center;padding:.25rem .9rem;border:1px solid var(--bd);border-radius:999px;margin:.2rem .3rem .2rem 0;background:var(--bg-main);cursor:pointer;font-size:15px}
-input,select,textarea{border:1px solid var(--bd);border-radius:12px;padding:.75rem 1.4rem;background:var(--bg-main);font-size:16px;color:var(--tp)}
+input,select,textarea{border:1px solid var(--bd);border-radius:12px;padding:.85rem 1.6rem;background:var(--bg-main);font-size:15px;color:var(--tp)}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--terra)}
 input[type=checkbox]{accent-color:var(--terra)}
 table{width:100%;border-collapse:collapse}
@@ -59,6 +59,7 @@ textarea{padding:1.1rem 1.5rem;line-height:1.9}
 .pp-h{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:14px;font-size:15px;font-weight:700;line-height:1.4;color:var(--tp)}
 .pp-x{border:none;background:none;font-size:20px;line-height:1;color:var(--ts);cursor:pointer;padding:0 2px;display:flex;align-items:center}
 .pp-b{display:flex;gap:10px}
+.pp-b button{flex:1;padding:.38rem .8rem;font-size:13.5px}
 .leaflet-popup-content-wrapper{border-radius:18px;padding:0;box-shadow:0 6px 20px rgba(60,45,30,.16)}
 .leaflet-popup-content-wrapper .leaflet-popup-content{margin:18px!important;font-size:15px;line-height:1.5}
 .logo-t{font-family:'Rubik Dirt',Impact,'Arial Black',sans-serif;font-weight:400;color:#2c241e;line-height:1.1;letter-spacing:.02em;display:inline-block}
@@ -295,7 +296,7 @@ const lg=L.layerGroup().addTo(map),mk={};
 const pinIcon=c=>L.divIcon({className:'pinwrap',html:`<span class="pin ${c}"><svg width="26" height="34" viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20 12 32 12 32s12-12 12-20.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.7" r="4.6" fill="#fff"/></svg></span>`,iconSize:[26,34],iconAnchor:[13,34],popupAnchor:[0,-32]});
 AT.forEach(a=>{const m=L.marker([a.lat,a.lng],{icon:pinIcon('c')});
  m.bindTooltip(a.name,{direction:'top',offset:[0,-32]});
- m.bindPopup(`<div class="pp"><div class="pp-h"><span>${a.name}</span><button class="pp-x" onclick="map.closePopup()" aria-label="關閉">×</button></div><div class="pp-b"><button class="btn-terra" onclick="pick('${a.id}')">詳細介紹</button><button class="btn-line" onclick="tglWish('${a.id}')">加入/移除</button></div></div>`,{closeButton:false,minWidth:240});
+ m.bindPopup(`<div class="pp"><div class="pp-h"><span>${a.name}</span><button class="pp-x" onclick="map.closePopup()" aria-label="關閉">×</button></div><div class="pp-b"><button class="btn-terra" onclick="pick('${a.id}')">詳細介紹</button><button class="btn-line" onclick="tglWish('${a.id}')">加入/移除</button></div></div>`,{closeButton:false,minWidth:290});
  m.on('click',()=>pick(a.id));mk[a.id]=m});
 function styleMk(){AT.forEach(a=>{const w=S.wish.includes(a.id),s=sel==a.id;mk[a.id].setIcon(pinIcon(s?'s':w?'w':'c')).setZIndexOffset(s?1000:w?500:0)})}
 function applyRf(){lg.clearLayers();AT.filter(a=>!rf||a.region==rf).forEach(a=>lg.addLayer(mk[a.id]));styleMk()}
@@ -389,7 +390,7 @@ function rTours(){const fd=S.days.filter(d=>d.free).length;
 const cb=(n,o)=>o.map(x=>`<label class="chk"><input type="checkbox" ${(S.sv[n]||[]).includes(x)?'checked':''} onchange="svc('${n}','${x}',this.checked)"> ${x}</label>`).join('');
 function svc(n,o,c){const a=(S.sv[n]||[]).filter(x=>x!=o);c&&a.push(o);S.sv[n]=a;save();pv()}
 function svt(n,v){S.sv[n]=v;save();pv()}
-const tx=(n,p)=>`<input class="w-96 max-w-full" placeholder="${p}" value="${S.sv[n]||''}" oninput="svt('${n}',this.value)">`;
+const tx=(n,p)=>`<input class="w-full mt-2 max-w-full" placeholder="${p}" value="${S.sv[n]||''}" oninput="svt('${n}',this.value)">`;
 function rSurvey(){$('#pg6').innerHTML=`<div class="no-print grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6"><div class="lg:col-span-7 oasis-card p-6 space-y-4">`+head('📝 旅遊需求問卷','填寫後會即時更新下方的預覽內容')+`
  <div><b>可接受出遊天數</b>　最少 <input type="number" min="1" class="w-24" value="${S.sv.dmin||''}" oninput="svt('dmin',this.value)"> 天　～　最多 <input type="number" min="1" class="w-24" value="${S.sv.dmax||''}" oninput="svt('dmax',this.value)"> 天</div>
  <div><b>可接受的出發月份</b>（可複選）<br>${cb('months',Array.from({length:12},(_,i)=>(i+1)+'月'))}<div class="sm mt-3 p-5 oasis-subtle rounded-2xl">📅 ${SETTINGS.ramadanNote}</div></div>
