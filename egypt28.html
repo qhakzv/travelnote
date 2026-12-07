@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700&family=Rubik+Dirt&display=swap" rel="stylesheet">
 <style>
 /* 現代極簡沙漠綠洲風（沿用參考檔配色） */
-:root{--bg-main:#FCFAF7;--bg-card:#FFFFFF;--bg-subtle:#F5F0E8;--tp:#262626;--ts:#6E6A63;--terra:#C86D51;--oasis:#3B7A57;--gold:#C59B27;--bd:#EAE4DC}
+:root{--title:#5E4636;--bg-main:#FCFAF7;--bg-card:#FFFFFF;--bg-subtle:#F5F0E8;--tp:#262626;--ts:#6E6A63;--terra:#C86D51;--oasis:#3B7A57;--gold:#C59B27;--bd:#EAE4DC}
 body{font:17px/1.85 'Chiron GoRound TC',sans-serif;background:var(--bg-main);color:var(--tp)}
 .pg{display:none}.pg.on{display:block}
 .oasis-card{background:var(--bg-card);border:1px solid var(--bd);border-radius:20px;box-shadow:0 8px 24px rgba(139,115,85,.04)}
@@ -20,7 +20,7 @@ body{font:17px/1.85 'Chiron GoRound TC',sans-serif;background:var(--bg-main);col
 .btn-terra{background:var(--terra);color:#fff}.btn-terra:hover{background:#B35C41;transform:translateY(-1px)}
 .btn-oasis{background:var(--oasis);color:#fff}.btn-oasis:hover{background:#2F6346}
 .btn-line{background:#fff;color:var(--terra);border-color:var(--terra)}.btn-line:hover{background:rgba(200,109,81,.1)}
-.nav-item{padding:.55rem 1.2rem;border-radius:999px;font-size:15px;color:var(--ts);white-space:nowrap;cursor:pointer;transition:.2s}
+.nav-item{padding:.7rem 1.5rem;border-radius:999px;font-size:17px;color:var(--ts);white-space:nowrap;cursor:pointer;transition:.2s}
 .nav-item:hover{background:var(--bg-subtle)}
 .nav-item.active{background:var(--terra);color:#fff;font-weight:700;box-shadow:none}
 .bd{margin-left:.3rem;padding:0 .5rem;border-radius:999px;background:rgba(200,109,81,.15);color:var(--terra);font-weight:700;font-size:14px}
@@ -31,7 +31,8 @@ body{font:17px/1.85 'Chiron GoRound TC',sans-serif;background:var(--bg-main);col
 .badge{padding:.1rem .75rem;border-radius:999px;font-size:15px;font-weight:700;display:inline-block}
 .tag{background:var(--terra);color:#fff;border-radius:999px;padding:0 .6rem;font-size:14px}
 .chk{display:inline-flex;gap:.4rem;align-items:center;padding:.25rem .9rem;border:1px solid var(--bd);border-radius:999px;margin:.2rem .3rem .2rem 0;background:var(--bg-main);cursor:pointer;font-size:15px}
-input,select,textarea{border:1px solid var(--bd);border-radius:12px;padding:.8rem 5rem;background:var(--bg-main);font-size:15px;color:var(--tp)}
+body input:not([type=checkbox]),body select,body textarea{font-family:inherit;border:1px solid var(--bd);border-radius:999px;padding:.3rem 1.2rem;background-color:var(--bg-main);font-size:15px;line-height:1.7;color:var(--tp)}
+body select{appearance:none;-webkit-appearance:none;padding:.3rem 2.8rem .3rem 1.2rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236E6A63' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1.3rem center}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--terra)}
 input[type=checkbox]{accent-color:var(--terra)}
 table{width:100%;border-collapse:collapse}
@@ -46,7 +47,10 @@ a{color:var(--oasis);text-decoration:underline;cursor:pointer}
 #toast.on{transform:translate(-50%,0);opacity:1}
 .leaflet-popup-content{font-family:'Chiron GoRound TC',sans-serif}
 ::placeholder{color:#a39d94;font-size:15px}
-textarea{padding:1.1rem 1.5rem;line-height:1.9}
+body textarea{border-radius:18px;padding:.8rem 1.3rem;line-height:1.8}
+body input[type=number]{-moz-appearance:textfield;text-align:center}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.tin{margin:.2rem .3rem .2rem 0;vertical-align:middle}
 .desc{white-space:pre-line;line-height:1.95;font-size:16.5px}
 .clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .empty{padding:1.6rem 1rem;text-align:center;color:var(--ts);font-size:15.5px;line-height:1.9}
@@ -59,10 +63,12 @@ textarea{padding:1.1rem 1.5rem;line-height:1.9}
 .pp-h{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px;font-size:15px;font-weight:700;line-height:1.4;color:var(--tp)}
 .pp-x{border:none;background:none;font-size:20px;line-height:1;color:var(--ts);cursor:pointer;padding:0 2px;display:flex;align-items:center}
 .pp-b{display:flex;gap:10px}
-.pp-b button{padding:.35rem .95rem;font-size:13.5px;white-space:nowrap}
-.leaflet-popup-content-wrapper{border-radius:18px;padding:0;box-shadow:0 6px 20px rgba(60,45,30,.16)}
-.leaflet-popup-content-wrapper .leaflet-popup-content{margin:30px 30px!important;font-size:15px;line-height:1.5}
-.logo-t{font-family:'Rubik Dirt',Impact,'Arial Black',sans-serif;font-weight:400;color:#2c241e;line-height:1.1;letter-spacing:.02em;display:inline-block}
+.leaflet-popup-content-wrapper{border-radius:20px;padding:26px 28px;box-shadow:none}
+.leaflet-popup-tip{box-shadow:none}
+.leaflet-popup-tip-container{margin-top:-2px}
+.leaflet-tooltip{box-shadow:none;border:1px solid var(--bd);border-radius:12px;padding:6px 12px;font-size:15px}
+.leaflet-popup-content-wrapper .leaflet-popup-content{margin:0!important;font-size:15px;line-height:1.5}
+.logo-t{font-family:'Rubik Dirt',Impact,'Arial Black',sans-serif;font-weight:400;color:var(--title);line-height:1.1;letter-spacing:.02em;display:inline-block}
 .maplbl{background:none;border:none}
 .maplbl span{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;font-size:14px;font-weight:700;color:#7a6f5d;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .maplbl.sea span{color:#4f7f95;letter-spacing:.2em}
@@ -80,12 +86,12 @@ textarea{padding:1.1rem 1.5rem;line-height:1.9}
 </head>
 <body class="min-h-screen flex flex-col">
 <header class="no-print sticky top-0 z-[1200] bg-[#FCFAF7]/90 backdrop-blur-md border-b border-[#EAE4DC]">
- <div class="max-w-7xl mx-auto px-6 py-3 flex items-center gap-6">
+ <div class="max-w-7xl mx-auto px-6 py-4 flex items-center gap-6">
   <div class="flex items-center gap-3 shrink-0 cursor-pointer" onclick="show(0)">
-   <img src="https://cdn-icons-png.flaticon.com/128/2195/2195550.png" alt="金字塔" style="width:48px;height:48px" onerror="this.outerHTML=PYR">
+   <img src="https://img.icons8.com/pulsar-color/512w/pyramids.png" alt="金字塔" style="width:48px;height:48px" onerror="this.outerHTML=PYR">
    <span class="logo-t" style="font-size:36px">Egypt</span>
   </div>
-  <nav id="nav" class="flex gap-2 overflow-x-auto flex-1 py-1" style="scrollbar-width:none"></nav>
+  <nav id="nav" class="flex gap-2 overflow-x-auto flex-1 py-3" style="scrollbar-width:none"></nav>
  </div>
 </header>
 <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8">
@@ -128,7 +134,8 @@ textarea{padding:1.1rem 1.5rem;line-height:1.9}
  【1】SETTINGS（基本設定）
    rate         ：1 埃鎊約等於幾元新台幣（所有台幣金額由此換算）
    maxPerDay    ：行程規劃每天景點數超過幾個就顯示「景點偏多」
-   homeImage    ：首頁底圖網址；留空 = 自動取維基百科的吉薩金字塔圖
+   homeImage    ：首頁底圖（完整網址或 images 資料夾內的檔名）；留空 = 自動取維基百科的吉薩金字塔圖
+   imageBase    ：自己上傳的圖片所在資料夾（預設 'images/'）。image 欄位只寫檔名即可，寫完整網址則不加
    homeText     ：首頁的介紹文字
    homeButton   ：首頁按鈕文字
    ramadanNote  ：問卷裡的齋戒月說明文字（可自行改寫）
@@ -141,7 +148,7 @@ textarea{padding:1.1rem 1.5rem;line-height:1.9}
      ticket   外國成人票價（埃鎊，數字；0 = 含在主景點票價內；null = 待確認）
      hours    開放時間文字（可用 H('07:00','16:00') 產生「07:00 起，最後入場 16:00」）
      link     官方連結
-     image    景點照片網址（填了就優先使用）；不填會自動取維基百科圖片
+     image    景點照片（完整網址，或自己上傳到 images 資料夾的檔名如 'karnak.jpg'；填了就優先使用）；不填會自動取維基百科圖片
      wiki     維基百科條目名稱（英文，多個備選用 | 分隔）；上方 WIKI 區可依景點名稱統一設定
      extras   加價項目 [['名稱',價格,'說明'],...]
      photo    拍照／攝影許可 [價格,'說明']
@@ -153,14 +160,29 @@ textarea{padding:1.1rem 1.5rem;line-height:1.9}
    整段中間時間不明但知道全程時，可填 ov:{dep,arr,d}。飛行時間、轉機停留、總時間由程式依時差自動計算。
  【5】AP（機場代碼：[名稱, 時區]）、AIRPORTS（埃及國內機場清單）
  【6】TOURS（自費行程）：[名稱, 區域, 時長, 價格(埃鎊)]，價格填 null 顯示「待確認」
- 【7】程式區內可改的選項：MEALS（三餐選項）、STAYS（住宿類型）、rSurvey 內的 cb('…',[…])（問卷選項）、LABELS（地圖中文地名）
- 【8】字型與圖示：Egypt 標題用 Google Fonts 的 Rubik Dirt（連網載入，失敗時退回 Impact），顏色改 CSS 的 .logo-t；
+ 【7】樣式：導覽列字級在 CSS 的 .nav-item；輸入框與下拉選單為 body input／select／textarea 的統一規則（前面加 body 是為了蓋過 Tailwind 的重置樣式）；氣泡框為 .leaflet-popup-* 與 .pp-*。
+   程式區內可改的選項：MEALS（三餐選項）、STAYS（住宿類型）、rSurvey 內的 cb('…',[…])（問卷選項）、LABELS（地圖中文地名）
+ 【8】字型與圖示：Egypt 標題用 Google Fonts 的 Rubik Dirt（連網載入，失敗時退回 Impact），顏色改 CSS 變數 --title（目前深棕 #5E4636，可改深綠 #2F5D46 等）；
    左上角金字塔圖示為 Icons8（頁尾已附連結，更換網址在 header 的 <img>）。
- 【9】資料來源：票價與開放時間取自 egymonuments.com（查詢日 2026-12-04）；航班取自航空公司官網與航班資料網站。
+ 【9】用自己的圖片（GitHub）：
+   1. 在 repo 與本檔案同一層建立 images 資料夾，上傳圖片（檔名用英文小寫、不要空格，如 karnak.jpg；單張建議 500KB 以下）。
+   2. 景點寫 image:'karnak.jpg'；首頁底圖在 SETTINGS 寫 homeImage:'hero.jpg'。檔名大小寫必須完全一致。
+   3. 需開啟 GitHub Pages（repo 的 Settings → Pages）；push 後約 1～2 分鐘生效。
+   4. 不想開 Pages 也可寫完整網址：https://raw.githubusercontent.com/帳號/repo名稱/main/images/karnak.jpg
+ 【10】資料來源：票價與開放時間取自 egymonuments.com（查詢日 2026-12-04）；航班取自航空公司官網與航班資料網站。
    以上皆僅供參考，請以官方最新資訊為準。
+ 【11】版本紀錄
+   v8：修正輸入框、下拉選單、留言框的內距沒生效（被 Tailwind 重置覆蓋）；高度與間距改成與核選方塊一致；天數欄位縮窄為 2 位數寬度。
+   v7：導覽列加高並放大字級；輸入框與下拉選單改為圓角膠囊樣式（同核選方塊），左右內距加大；氣泡框外距加大、無陰影、箭頭緊接；
+       標題改深棕色；新增 imageBase（自己上傳圖片）。
+   v6：移除測距；扁平圖釘；標題改 Rubik Dirt 線上字型；地圖改回 OpenStreetMap；換 Icons8 金字塔圖示。
+   v5：修正標題與地圖；首頁底圖淡化；問卷新增可接受天數與月份、齋戒月說明。
+   v4：Chiron GoRound TC 字體；去程／回程航班時間軸；景點照片；機上餐；分房與許願留言。
 ================================================== */
-const SETTINGS={rate:0.65,maxPerDay:5,homeImage:'',homeText:'瀏覽景點、比較航班、拖拉排行程，最後輸出成 A4 規劃表。',homeButton:'開始規劃 ➔',
+const SETTINGS={rate:0.65,maxPerDay:5,homeImage:'',imageBase:'images/',homeText:'瀏覽景點、比較航班、拖拉排行程，最後輸出成 A4 規劃表。',homeButton:'開始規劃 ➔',
  ramadanNote:'2028 年齋戒月預計 1/28（五）開始，約 2/25～2/26 結束，之後為開齋節（約 2/26～2/27 起連休數天）。實際日期由埃及宗教機構 Dar al-Ifta 依觀月結果公告，可能前後差 1 天。齋戒月期間日間多數餐廳與咖啡館休息或營業縮短，古蹟開放時間也可能調整，行前請再查官網。'};
+/* 圖片路徑：不是完整網址（http、data: 或 / 開頭）的，會自動加上 SETTINGS.imageBase */
+const IMG=u=>!u||/^(https?:|data:|\/)/.test(u)?u:SETTINGS.imageBase+u;
 /* 地圖底圖：[圖磚網址, 版權文字]（OpenStreetMap） */
 const BASEMAP=['https://tile.openstreetmap.org/{z}/{x}/{y}.png','© OpenStreetMap contributors'];
 const REGIONS={cairo:['開羅/吉薩','#B8891A'],alex:['亞歷山卓','#2E8B84'],luxor:['路克索','#C86D51'],aswan:['亞斯文','#3A6EA5'],abu:['阿布辛貝','#8A5BA8'],desert:['白沙漠/撒哈拉','#B7791F'],siwa:['錫瓦','#3B7A57'],sinai:['西奈','#8C5A3C'],red:['紅海','#1F7FB0']};
@@ -178,7 +200,7 @@ const WIKI={'埃及博物館（解放廣場）':'Egyptian Museum','大埃及博�
 'Small Canyon':'Sinai Peninsula','彩虹峽谷':'Coloured Canyon|Sinai Peninsula','西奈山看日出':'Mount Sinai',"聖凱薩琳修道院":"Saint Catherine's Monastery",'懸崖酒吧':'Dahab|Sinai Peninsula',
 '吉夫頓島（赫爾格達）':'Giftun Islands|Hurghada','穆罕默德角國家公園':'Ras Muhammad National Park|Ras Mohammed National Park','納馬灣（沙姆沙伊赫）':'Naama Bay|Sharm El Sheikh'};
 const AT=[];
-function A(r,name,lat,lng,desc,o){AT.push(Object.assign({id:'a'+(AT.length+1),region:r,name,lat,lng,desc:desc||'簡介待補',ticket:null,hours:'待確認',link:'',image:'',wiki:WIKI[name]||'',extras:[],photo:[null,'官網註明多數景點手機拍照免費；相機／攝影機許可費用待確認']},o||{}))}
+function A(r,name,lat,lng,desc,o){const x=Object.assign({id:'a'+(AT.length+1),region:r,name,lat,lng,desc:desc||'簡介待補',ticket:null,hours:'待確認',link:'',image:'',wiki:WIKI[name]||'',extras:[],photo:[null,'官網註明多數景點手機拍照免費；相機／攝影機許可費用待確認']},o||{});x.image=IMG(x.image);AT.push(x)}
 /* --- ATTRACTIONS --- */
 A('cairo','埃及博物館（解放廣場）',30.0478,31.2336,'收藏大量法老時期文物的老牌博物館。',{ticket:550,hours:H('09:00','16:00'),link:U('EgyptianMuseum')});
 A('cairo','大埃及博物館',29.9942,31.1190,'位於吉薩金字塔旁，圖坦卡門文物主要展出地。',{link:'https://visit-gem.com'});
@@ -293,10 +315,10 @@ const lbl=LABELS.map(l=>L.marker([l[1],l[2]],{interactive:false,keyboard:false,i
 const syncLbl=()=>LABELS.forEach((l,i)=>map.getZoom()>=l[3]&&map.getZoom()<=9?lbl[i].addTo(map):lbl[i].remove());
 map.on('zoomend',syncLbl);syncLbl();
 const lg=L.layerGroup().addTo(map),mk={};
-const pinIcon=c=>L.divIcon({className:'pinwrap',html:`<span class="pin ${c}"><svg width="26" height="34" viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20 12 32 12 32s12-12 12-20.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.7" r="4.6" fill="#fff"/></svg></span>`,iconSize:[26,34],iconAnchor:[13,34],popupAnchor:[0,-32]});
+const pinIcon=c=>L.divIcon({className:'pinwrap',html:`<span class="pin ${c}"><svg width="26" height="34" viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20 12 32 12 32s12-12 12-20.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.7" r="4.6" fill="#fff"/></svg></span>`,iconSize:[26,34],iconAnchor:[13,34],popupAnchor:[0,-38]});
 AT.forEach(a=>{const m=L.marker([a.lat,a.lng],{icon:pinIcon('c')});
  m.bindTooltip(a.name,{direction:'top',offset:[0,-32]});
- m.bindPopup(`<div class="pp"><div class="pp-h"><span>${a.name}</span><button class="pp-x" onclick="map.closePopup()" aria-label="關閉">×</button></div><div class="pp-b"><button class="btn-terra" onclick="pick('${a.id}')">詳細介紹</button><button class="btn-line" onclick="tglWish('${a.id}')">加入/移除</button></div></div>`,{closeButton:false,minWidth:290});
+ m.bindPopup(`<div class="pp"><div class="pp-h"><span>${a.name}</span><button class="pp-x" onclick="map.closePopup()" aria-label="關閉">×</button></div><div class="pp-b"><button class="btn-terra" onclick="pick('${a.id}')">詳細介紹</button><button class="btn-line" onclick="tglWish('${a.id}')">加入/移除</button></div></div>`,{closeButton:false,minWidth:250});
  m.on('click',()=>pick(a.id));mk[a.id]=m});
 function styleMk(){AT.forEach(a=>{const w=S.wish.includes(a.id),s=sel==a.id;mk[a.id].setIcon(pinIcon(s?'s':w?'w':'c')).setZIndexOffset(s?1000:w?500:0)})}
 function applyRf(){lg.clearLayers();AT.filter(a=>!rf||a.region==rf).forEach(a=>lg.addLayer(mk[a.id]));styleMk()}
@@ -390,9 +412,9 @@ function rTours(){const fd=S.days.filter(d=>d.free).length;
 const cb=(n,o)=>o.map(x=>`<label class="chk"><input type="checkbox" ${(S.sv[n]||[]).includes(x)?'checked':''} onchange="svc('${n}','${x}',this.checked)"> ${x}</label>`).join('');
 function svc(n,o,c){const a=(S.sv[n]||[]).filter(x=>x!=o);c&&a.push(o);S.sv[n]=a;save();pv()}
 function svt(n,v){S.sv[n]=v;save();pv()}
-const tx=(n,p)=>`<input class="w-full mt-2 max-w-full" placeholder="${p}" value="${S.sv[n]||''}" oninput="svt('${n}',this.value)">`;
+const tx=(n,p)=>`<input class="tin w-72 max-w-full" placeholder="${p}" value="${S.sv[n]||''}" oninput="svt('${n}',this.value)">`;
 function rSurvey(){$('#pg6').innerHTML=`<div class="no-print grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6"><div class="lg:col-span-7 oasis-card p-6 space-y-4">`+head('📝 旅遊需求問卷','填寫後會即時更新下方的預覽內容')+`
- <div><b>可接受出遊天數</b>　最少 <input type="number" min="1" class="w-24" value="${S.sv.dmin||''}" oninput="svt('dmin',this.value)"> 天　～　最多 <input type="number" min="1" class="w-24" value="${S.sv.dmax||''}" oninput="svt('dmax',this.value)"> 天</div>
+ <div><b>可接受出遊天數</b>　最少 <input type="number" min="1" class="tin w-20" value="${S.sv.dmin||''}" oninput="svt('dmin',this.value)"> 天　～　最多 <input type="number" min="1" class="tin w-20" value="${S.sv.dmax||''}" oninput="svt('dmax',this.value)"> 天</div>
  <div><b>可接受的出發月份</b>（可複選）<br>${cb('months',Array.from({length:12},(_,i)=>(i+1)+'月'))}<div class="sm mt-3 p-5 oasis-subtle rounded-2xl">📅 ${SETTINGS.ramadanNote}</div></div>
  <div><b>內陸交通方式</b><br>${cb('trans',['河輪','國內班機','臥舖火車','包車'])}</div>
  <div><b>飲食習慣</b><br>${cb('diet',['葷食','素食','不吃豬肉','清真'])} ${tx('allergy','過敏備註')}</div>
@@ -411,7 +433,7 @@ function buildText(){const v=S.sv,j=n=>(v[n]||[]).join('、'),L=[];
  L.push('','【每日行程】');S.days.forEach((d,i)=>{L.push('Day '+(i+1)+(d.free?'（自由行）':'')+'：'+(d.items.map(x=>byId(x).name).join(' → ')||'未安排'),'  三餐：早 '+(d.meal[0]||'未定')+'／午 '+(d.meal[1]||'未定')+'／晚 '+(d.meal[2]||'未定'),'  住宿：'+((d.stay||'未定')+' '+d.stayName).trim()+(d.note?'；'+d.note:''))});
  L.push('','【自費行程】',S.tours.map(i=>TOURS[i][0]).join('、')||'無','','【自由行天數】'+S.days.filter(d=>d.free).length+' 天','',costTxt(),'','【許願與補充留言】',v.wish||'無','','※ 價格與時間僅供參考，請以官方最新資訊為準。');return L.join('\n')}
 const pv=()=>{$('#pv')&&($('#pv').textContent=buildText())};
-async function homeBg(){let u=SETTINGS.homeImage;if(!u){try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/Giza_pyramid_complex');const j=await r.json();u=j.thumbnail&&j.thumbnail.source.replace(/\/\d+px-/,'/1600px-')}catch(e){}}
+async function homeBg(){let u=IMG(SETTINGS.homeImage);if(!u){try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/Giza_pyramid_complex');const j=await r.json();u=j.thumbnail&&j.thumbnail.source.replace(/\/\d+px-/,'/1600px-')}catch(e){}}
  if(!u)return;const im=new Image();im.onload=()=>{const b=$('#herobg');b.style.backgroundImage=`url(${u})`;b.style.opacity=.6};im.src=u}
 rPills();applyRf();rDetail();show(0);save();homeBg();
 </script>
