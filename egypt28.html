@@ -99,13 +99,12 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <body class="min-h-screen flex flex-col">
 <script>var PYR='<svg width="44" height="34" viewBox="0 0 64 48"><path d="M2 46 32 4 62 46Z" fill="#C59B27"/><path d="M32 4 62 46H42Z" fill="#9C7712"/></svg>';</script>
 <header class="no-print sticky top-0 z-[1200] bg-[#FCFAF7]/90 backdrop-blur-md border-b border-[#EAE4DC]">
- <div class="max-w-[1600px] mx-auto px-8 py-4 items-center gap-6" style="display:grid;grid-template-columns:1fr auto 1fr">
+ <div class="max-w-[1600px] w-full mx-auto px-8 py-4 flex items-center gap-8">
   <div class="flex items-center gap-3 shrink-0 cursor-pointer" onclick="show(0)">
    <img src="https://img.icons8.com/pulsar-color/512w/pyramids.png" alt="金字塔" style="width:48px;height:48px" onerror="this.outerHTML=PYR">
    <span class="logo-t" style="font-size:36px">Egypt</span>
   </div>
-  <nav id="nav" class="flex flex-wrap gap-2 justify-center py-2"></nav>
-  <div></div>
+  <nav id="nav" class="flex flex-wrap flex-1 justify-between gap-2 py-2" style="min-width:0"></nav>
  </div>
 </header>
 <main class="flex-1 max-w-[1600px] w-full mx-auto px-8 py-8">
@@ -181,7 +180,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
  【6-2】SHOPS（店家與美食）：{n:'店名', area:'區域', type:'類型', desc:'簡介（可用 \\n 換行）', image:'照片', link:'相關連結'}；沒有金額欄位，勾選的店家會列入匯出。範例資料請自行替換。
  【6-1】CAL（首頁行事曆）：year 年度；lunar 該年農曆節日的西曆日期；ramadan 埃及齋戒月起訖；extra 公告後的調整放假與補班。
    換年度時：改 year，並在 lunar 補上該年的四個日期（除夕、清明、端午、中秋）。放假日與補假由程式依法規自動推算。
- 【7】樣式：導覽列字級在 CSS 的 .nav-item；頁面最大寬度為 header 與 main 的 max-w-[1600px]；導覽列放不下時會自動換行，不會被裁切；
+ 【7】樣式：導覽列字級在 CSS 的 .nav-item；頁面最大寬度為 header 內層與 main 共用的 max-w-[1600px] w-full px-8（兩處要一起改才會對齊）；導覽按鈕以 justify-between 在 #nav 內平均分布、切齊右側邊界；導覽列放不下時會自動換行，不會被裁切；
    輸入框與下拉選單為 body input／select／textarea 的統一規則（前面加 body 是為了蓋過 Tailwind 的重置樣式）；氣泡框為 .leaflet-popup-* 與 .pp-*；行事曆顏色為 .cal-d（週末 .we、放假日 .hol、補假 .sub）；自費行程與店家的卡片格為 .cardgrid。
    程式區內可改的選項：MEALS（三餐選項）、STAYS（住宿類型）、rSurvey 內的 cb('…',[…])（問卷選項）、LABELS（地圖中文地名）
  【8】字型與圖示：Egypt 標題用 Google Fonts 的 Rubik Dirt（連網載入，失敗時退回 Impact），顏色改 CSS 變數 --title（目前深棕 #5E4636，可改深綠 #2F5D46 等）；
@@ -194,6 +193,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
  【10】資料來源：票價與開放時間取自 egymonuments.com（查詢日 2026-12-04）；航班取自航空公司官網與航班資料網站。
    以上皆僅供參考，請以官方最新資訊為準。
  【11】版本紀錄
+   v12：header 內層與 main 使用相同寬度與左右留白；Logo 組固定最左；導覽列改為 justify-between 平均分布並切齊右邊界。
    v11：新增「店家與美食」分頁（照片／簡介／連結，勾選列入匯出）；自費行程加照片／簡介／連結；氣泡框與詳細介紹加 Google 地圖連結；年曆週末改為紅底色。
    v10：導覽列改為在標題列正中央；首頁移除金字塔與大標題，改為可自行放圖片／標題／文字／按鈕（沒填的不佔高度）。
    v9：頁面與導覽列最大寬度放寬到 1600px，導覽列改為可換行、不裁切；首頁新增 2028 年全年行事曆（台灣放假日、補假、連假一覽、可接受月份標示、埃及齋戒月）。
