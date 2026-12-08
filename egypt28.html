@@ -95,13 +95,15 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
+<script>var PYR='<svg width="44" height="34" viewBox="0 0 64 48"><path d="M2 46 32 4 62 46Z" fill="#C59B27"/><path d="M32 4 62 46H42Z" fill="#9C7712"/></svg>';</script>
 <header class="no-print sticky top-0 z-[1200] bg-[#FCFAF7]/90 backdrop-blur-md border-b border-[#EAE4DC]">
- <div class="max-w-[1600px] mx-auto px-8 py-4 flex items-center gap-6">
+ <div class="max-w-[1600px] mx-auto px-8 py-4 items-center gap-6" style="display:grid;grid-template-columns:1fr auto 1fr">
   <div class="flex items-center gap-3 shrink-0 cursor-pointer" onclick="show(0)">
    <img src="https://img.icons8.com/pulsar-color/512w/pyramids.png" alt="金字塔" style="width:48px;height:48px" onerror="this.outerHTML=PYR">
    <span class="logo-t" style="font-size:36px">Egypt</span>
   </div>
-  <nav id="nav" class="flex flex-wrap gap-2 flex-1 justify-end py-2"></nav>
+  <nav id="nav" class="flex flex-wrap gap-2 justify-center py-2"></nav>
+  <div></div>
  </div>
 </header>
 <main class="flex-1 max-w-[1600px] w-full mx-auto px-8 py-8">
@@ -144,10 +146,12 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
  【1】SETTINGS（基本設定）
    rate         ：1 埃鎊約等於幾元新台幣（所有台幣金額由此換算）
    maxPerDay    ：行程規劃每天景點數超過幾個就顯示「景點偏多」
-   homeImage    ：首頁底圖（完整網址或 images 資料夾內的檔名）；留空 = 自動取維基百科的吉薩金字塔圖
+   homeImage    ：首頁圖片（完整網址或 images 資料夾內的檔名）；留空 = 不顯示。圖片寬度填滿、依原比例顯示，高度自動調整（最高 75% 視窗高度）
+   homeTitle    ：首頁標題文字；留空 = 不顯示
+   homeText     ：首頁介紹文字；留空 = 不顯示（可用 \n 換行）
+   homeButton   ：首頁按鈕文字；留空 = 不顯示按鈕
+   （以上四項都留空時，首頁只剩行事曆；有填的項目才會佔高度，不會留空白）
    imageBase    ：自己上傳的圖片所在資料夾（預設 'images/'）。image 欄位只寫檔名即可，寫完整網址則不加
-   homeText     ：首頁的介紹文字
-   homeButton   ：首頁按鈕文字
    ramadanNote  ：問卷裡的齋戒月說明文字（可自行改寫）
  【2】BASEMAP（地圖底圖）：目前為 OpenStreetMap，可放大到最大層級。
    OpenStreetMap 的圖磚只有當地語言標註；繁體中文地名是疊在上面的 LABELS（在「地圖頁」區，搜尋 LABELS）。
@@ -185,6 +189,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
  【10】資料來源：票價與開放時間取自 egymonuments.com（查詢日 2026-12-04）；航班取自航空公司官網與航班資料網站。
    以上皆僅供參考，請以官方最新資訊為準。
  【11】版本紀錄
+   v10：導覽列改為在標題列正中央；首頁移除金字塔與大標題，改為可自行放圖片／標題／文字／按鈕（沒填的不佔高度）。
    v9：頁面與導覽列最大寬度放寬到 1600px，導覽列改為可換行、不裁切；首頁新增 2028 年全年行事曆（台灣放假日、補假、連假一覽、可接受月份標示、埃及齋戒月）。
    v8：修正輸入框、下拉選單、留言框的內距沒生效（被 Tailwind 重置覆蓋）；高度與間距改成與核選方塊一致；天數欄位縮窄為 2 位數寬度。
    v7：導覽列加高並放大字級；輸入框與下拉選單改為圓角膠囊樣式（同核選方塊），左右內距加大；氣泡框外距加大、無陰影、箭頭緊接；
@@ -193,7 +198,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
    v5：修正標題與地圖；首頁底圖淡化；問卷新增可接受天數與月份、齋戒月說明。
    v4：Chiron GoRound TC 字體；去程／回程航班時間軸；景點照片；機上餐；分房與許願留言。
 ================================================== */
-const SETTINGS={rate:0.65,maxPerDay:5,homeImage:'',imageBase:'',homeText:'瀏覽景點、比較航班、拖拉排行程，最後輸出成 A4 規劃表。',homeButton:'開始規劃 ➔',
+const SETTINGS={rate:0.65,maxPerDay:5,homeImage:'',homeTitle:'',imageBase:'images/',homeText:'瀏覽景點、比較航班、拖拉排行程，最後輸出成 A4 規劃表。',homeButton:'開始規劃 ➔',
  ramadanNote:'2028 年齋戒月預計 1/28（五）開始，約 2/25～2/26 結束，之後為開齋節（約 2/26～2/27 起連休數天）。實際日期由埃及宗教機構 Dar al-Ifta 依觀月結果公告，可能前後差 1 天。齋戒月期間日間多數餐廳與咖啡館休息或營業縮短，古蹟開放時間也可能調整，行前請再查官網。'};
 /* 首頁行事曆：台灣放假日依《紀念日及節日實施條例》（114/5/28 公布）推算。
    year   ：顯示的年度
@@ -303,7 +308,6 @@ const FLIGHTS=[
 /* --- 自費行程：[名稱, 區域, 時長, 價格(埃鎊)] --- */
 const TOURS=[['熱氣球','路克索','約 45 分鐘（凌晨出發）',null],['尼羅河晚餐遊船','開羅','約 2 小時',null],['阿布辛貝日出行程','阿布辛貝','半天（凌晨出發）',null],['阿布辛貝夜間聲光秀','阿布辛貝','約 1 小時',null],['卡納克聲光秀','路克索','約 1 小時',null],['沙漠吉普車','白沙漠/錫瓦','半天～1 天',null],['潛水','紅海','半天',null],['騎駱駝體驗','開羅/吉薩','約 25 分鐘',null],['滑沙','錫瓦','約 1–2 小時',null],['動力飛行傘','待確認','待確認',null],['沙漠星空飯店升級','白沙漠/撒哈拉','1 晚',null]];
 /* ============ 以下為程式，一般不需修改 ============ */
-const PYR='<svg width="44" height="34" viewBox="0 0 64 48"><path d="M2 46 32 4 62 46Z" fill="#C59B27"/><path d="M32 4 62 46H42Z" fill="#9C7712"/></svg>';
 const $=s=>document.querySelector(s),byId=i=>AT.find(a=>a.id==i);
 const KEY='egypt_v3',MEALS=['（未定）','機上餐','飯店內','當地餐廳','行程含餐','自理'],STAYS=['（未定）','飯店','河輪','臥舖火車','沙漠露營','沙漠星空飯店'];
 const mkDay=()=>({free:false,meal:['','',''],note:'',stay:'',stayName:'',items:[]});
@@ -323,8 +327,13 @@ $('#nav').innerHTML=TABS.map((t,i)=>`<button class="nav-item" onclick="show(${i}
 function show(i){cur=i;document.querySelectorAll('.pg').forEach((p,k)=>p.classList.toggle('on',k==i));document.querySelectorAll('.nav-item').forEach((t,k)=>t.classList.toggle('active',k==i));
  const f=[rCal,,rFlight,rWish,rPlan,rTours,rSurvey][i];f&&f();i==1&&setTimeout(()=>map.invalidateSize(),50);window.scrollTo(0,0);save()}
 /* 首頁 */
-$('#pg0').innerHTML=`<div class="relative flex flex-col items-center justify-center text-center" style="min-height:620px"><div id="herobg" style="position:absolute;inset:-40px -24px;background:center/cover no-repeat;opacity:0;transition:opacity 1.2s;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 38%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 38%,transparent 100%)"></div><div class="relative px-12 py-14" style="background:radial-gradient(ellipse at center,rgba(252,250,247,.88),rgba(252,250,247,0) 72%)"><div class="flex justify-center"><img src="https://img.icons8.com/pulsar-color/512w/pyramids.png" alt="金字塔" style="width:92px;height:92px" onerror="this.outerHTML=PYR"></div><h1 class="my-4"><span class="logo-t" style="font-size:132px">Egypt</span></h1><p id="herotxt" class="text-xl mt-3 max-w-2xl mx-auto" style="color:var(--tp)"></p><button id="herobtn" class="btn-terra mt-7 text-lg" onclick="show(1)"></button></div></div><div id="cal" class="mt-6"></div>`;
-$('#herotxt').textContent=SETTINGS.homeText;$('#herobtn').textContent=SETTINGS.homeButton;
+$('#pg0').innerHTML=`<div id="hero" class="text-center" style="padding:1.5rem 0 1rem"></div><div id="cal" class="mt-6"></div>`;
+{const h=$('#hero'),T=SETTINGS;
+ if(T.homeImage){const im=document.createElement('img');im.src=IMG(T.homeImage);im.alt='';im.style.cssText='display:block;width:100%;height:auto;max-height:75vh;object-fit:cover;border-radius:24px;margin:0 auto 2rem';im.onerror=()=>im.remove();h.appendChild(im)}
+ if(T.homeTitle){const e=document.createElement('h1');e.textContent=T.homeTitle;e.className='text-3xl font-bold';e.style.margin='0 0 1rem';h.appendChild(e)}
+ if(T.homeText){const e=document.createElement('p');e.textContent=T.homeText;e.className='text-xl mx-auto';e.style.cssText='max-width:44rem;white-space:pre-line;line-height:1.9;color:var(--tp)';h.appendChild(e)}
+ if(T.homeButton){const e=document.createElement('button');e.className='btn-terra text-lg';e.style.marginTop='1.75rem';e.textContent=T.homeButton;e.onclick=()=>show(1);h.appendChild(e)}
+ if(!h.children.length)h.style.display='none'}
 /* 地圖頁 */
 map=L.map('map',{maxZoom:19}).setView([27,31],6);
 const tl=L.tileLayer(BASEMAP[0],{attribution:BASEMAP[1],maxZoom:19}).addTo(map);
@@ -493,9 +502,7 @@ function rCal(){const box=$('#cal');if(!box)return;const y=CAL.year,r=calcHol(y)
  <div class="grid gap-6 mt-6" style="grid-template-columns:repeat(auto-fit,minmax(420px,1fr))"><div class="oasis-subtle rounded-2xl p-6"><b class="text-lg">🧳 連續 3 天以上的假期（共 ${bl.length} 個）</b><div class="mt-3 space-y-1" style="line-height:1.8">${bl.join('')}</div></div>
  <div class="oasis-subtle rounded-2xl p-6"><b class="text-lg">🗓️ 放假日一覽</b><div class="mt-3 space-y-1" style="line-height:1.8">${list}</div></div></div>
  <p class="sm mt-5" style="line-height:1.9">依《紀念日及節日實施條例》與《政府機關配合紀念日與節日補假及調整放假處理要點》推算：放假日逢週六於前一個上班日補假、逢週日於次一個上班日補假；兒童節與清明節同日時，兒童節於前一日放假（逢週四則後一日）。<br>${y} 年的調整放假與補班日，須等行政院人事行政總處公告辦公日曆表（依規定於前一年 6 月 30 日前公告，最遲 8 月 31 日），公告後請填入 CAL.extra。農曆節日日期取自中央氣象署日曆資料表。</p></div>`}
-async function homeBg(){let u=IMG(SETTINGS.homeImage);if(!u){try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/Giza_pyramid_complex');const j=await r.json();u=j.thumbnail&&j.thumbnail.source.replace(/\/\d+px-/,'/1600px-')}catch(e){}}
- if(!u)return;const im=new Image();im.onload=()=>{const b=$('#herobg');b.style.backgroundImage=`url(${u})`;b.style.opacity=.6};im.src=u}
-rPills();applyRf();rDetail();show(0);save();homeBg();
+rPills();applyRf();rDetail();show(0);save();
 </script>
 </body>
 </html>
