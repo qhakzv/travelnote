@@ -20,7 +20,7 @@ body{font:17px/1.85 'Chiron GoRound TC',sans-serif;background:var(--bg-main);col
 .btn-terra{background:var(--terra);color:#fff}.btn-terra:hover{background:#B35C41;transform:translateY(-1px)}
 .btn-oasis{background:var(--oasis);color:#fff}.btn-oasis:hover{background:#2F6346}
 .btn-line{background:#fff;color:var(--terra);border-color:var(--terra)}.btn-line:hover{background:rgba(200,109,81,.1)}
-.nav-item{padding:.7rem 1.5rem;border-radius:999px;font-size:17px;color:var(--ts);white-space:nowrap;cursor:pointer;transition:.2s}
+.nav-item{padding:.65rem clamp(.9rem,1.2vw,1.5rem);border-radius:999px;font-size:17px;color:var(--ts);white-space:nowrap;cursor:pointer;transition:.2s}
 .nav-item:hover{background:var(--bg-subtle)}
 .nav-item.active{background:var(--terra);color:#fff;font-weight:700;box-shadow:none}
 .bd{margin-left:.3rem;padding:0 .5rem;border-radius:999px;background:rgba(200,109,81,.15);color:var(--terra);font-weight:700;font-size:14px}
@@ -69,6 +69,16 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .leaflet-tooltip{box-shadow:none;border:1px solid var(--bd);border-radius:12px;padding:6px 12px;font-size:15px}
 .leaflet-popup-content-wrapper .leaflet-popup-content{margin:0!important;font-size:15px;line-height:1.5}
 .logo-t{font-family:'Rubik Dirt',Impact,'Arial Black',sans-serif;font-weight:400;color:var(--title);line-height:1.1;letter-spacing:.02em;display:inline-block}
+.cal-months{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.25rem}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;text-align:center}
+.cal-d{width:38px;height:38px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:15px;border-radius:999px;position:relative;cursor:default}
+.cal-d.we{color:#B9856F}
+.cal-d.hol{background:var(--terra);color:#fff;font-weight:700}
+.cal-d.sub{background:rgba(200,109,81,.16);color:var(--terra);font-weight:700;border:1px dashed var(--terra)}
+.cal-d.wk{border:1px dashed var(--tp)}
+.cal-d i{font-style:normal;position:absolute;top:-3px;right:0;font-size:11px;color:var(--tp)}
+.cal-d.rm:after{content:"";position:absolute;left:24%;right:24%;bottom:3px;height:3px;border-radius:3px;background:var(--oasis)}
+.cal-d.sw{display:inline-flex;width:26px;height:26px;margin:0 .3rem 0 0;vertical-align:middle;font-size:13px}
 .maplbl{background:none;border:none}
 .maplbl span{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;font-size:14px;font-weight:700;color:#7a6f5d;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .maplbl.sea span{color:#4f7f95;letter-spacing:.2em}
@@ -86,15 +96,15 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 </head>
 <body class="min-h-screen flex flex-col">
 <header class="no-print sticky top-0 z-[1200] bg-[#FCFAF7]/90 backdrop-blur-md border-b border-[#EAE4DC]">
- <div class="max-w-7xl mx-auto px-6 py-4 flex items-center gap-6">
+ <div class="max-w-[1600px] mx-auto px-8 py-4 flex items-center gap-6">
   <div class="flex items-center gap-3 shrink-0 cursor-pointer" onclick="show(0)">
    <img src="https://img.icons8.com/pulsar-color/512w/pyramids.png" alt="金字塔" style="width:48px;height:48px" onerror="this.outerHTML=PYR">
    <span class="logo-t" style="font-size:36px">Egypt</span>
   </div>
-  <nav id="nav" class="flex gap-2 overflow-x-auto flex-1 py-3" style="scrollbar-width:none"></nav>
+  <nav id="nav" class="flex flex-wrap gap-2 flex-1 justify-end py-2"></nav>
  </div>
 </header>
-<main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8">
+<main class="flex-1 max-w-[1600px] w-full mx-auto px-8 py-8">
  <section id="pg0" class="pg"></section>
  <section id="pg1" class="pg space-y-5">
   <div class="oasis-card p-5 flex flex-wrap items-center justify-between gap-4">
@@ -160,7 +170,10 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
    整段中間時間不明但知道全程時，可填 ov:{dep,arr,d}。飛行時間、轉機停留、總時間由程式依時差自動計算。
  【5】AP（機場代碼：[名稱, 時區]）、AIRPORTS（埃及國內機場清單）
  【6】TOURS（自費行程）：[名稱, 區域, 時長, 價格(埃鎊)]，價格填 null 顯示「待確認」
- 【7】樣式：導覽列字級在 CSS 的 .nav-item；輸入框與下拉選單為 body input／select／textarea 的統一規則（前面加 body 是為了蓋過 Tailwind 的重置樣式）；氣泡框為 .leaflet-popup-* 與 .pp-*。
+ 【6-1】CAL（首頁行事曆）：year 年度；lunar 該年農曆節日的西曆日期；ramadan 埃及齋戒月起訖；extra 公告後的調整放假與補班。
+   換年度時：改 year，並在 lunar 補上該年的四個日期（除夕、清明、端午、中秋）。放假日與補假由程式依法規自動推算。
+ 【7】樣式：導覽列字級在 CSS 的 .nav-item；頁面最大寬度為 header 與 main 的 max-w-[1600px]；導覽列放不下時會自動換行，不會被裁切；
+   輸入框與下拉選單為 body input／select／textarea 的統一規則（前面加 body 是為了蓋過 Tailwind 的重置樣式）；氣泡框為 .leaflet-popup-* 與 .pp-*。
    程式區內可改的選項：MEALS（三餐選項）、STAYS（住宿類型）、rSurvey 內的 cb('…',[…])（問卷選項）、LABELS（地圖中文地名）
  【8】字型與圖示：Egypt 標題用 Google Fonts 的 Rubik Dirt（連網載入，失敗時退回 Impact），顏色改 CSS 變數 --title（目前深棕 #5E4636，可改深綠 #2F5D46 等）；
    左上角金字塔圖示為 Icons8（頁尾已附連結，更換網址在 header 的 <img>）。
@@ -172,6 +185,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
  【10】資料來源：票價與開放時間取自 egymonuments.com（查詢日 2026-12-04）；航班取自航空公司官網與航班資料網站。
    以上皆僅供參考，請以官方最新資訊為準。
  【11】版本紀錄
+   v9：頁面與導覽列最大寬度放寬到 1600px，導覽列改為可換行、不裁切；首頁新增 2028 年全年行事曆（台灣放假日、補假、連假一覽、可接受月份標示、埃及齋戒月）。
    v8：修正輸入框、下拉選單、留言框的內距沒生效（被 Tailwind 重置覆蓋）；高度與間距改成與核選方塊一致；天數欄位縮窄為 2 位數寬度。
    v7：導覽列加高並放大字級；輸入框與下拉選單改為圓角膠囊樣式（同核選方塊），左右內距加大；氣泡框外距加大、無陰影、箭頭緊接；
        標題改深棕色；新增 imageBase（自己上傳圖片）。
@@ -181,6 +195,12 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 ================================================== */
 const SETTINGS={rate:0.65,maxPerDay:5,homeImage:'',imageBase:'images/',homeText:'瀏覽景點、比較航班、拖拉排行程，最後輸出成 A4 規劃表。',homeButton:'開始規劃 ➔',
  ramadanNote:'2028 年齋戒月預計 1/28（五）開始，約 2/25～2/26 結束，之後為開齋節（約 2/26～2/27 起連休數天）。實際日期由埃及宗教機構 Dar al-Ifta 依觀月結果公告，可能前後差 1 天。齋戒月期間日間多數餐廳與咖啡館休息或營業縮短，古蹟開放時間也可能調整，行前請再查官網。'};
+/* 首頁行事曆：台灣放假日依《紀念日及節日實施條例》（114/5/28 公布）推算。
+   year   ：顯示的年度
+   lunar  ：各年度農曆節日的西曆日期（需手動填，來源：中央氣象署日曆資料表）chuxi 除夕、qingming 清明、duanwu 端午、zhongqiu 中秋
+   ramadan：埃及齋戒月（預估）起訖日；填 null 則不顯示
+   extra  ：行政院公告辦公日曆表後，把調整放假／補班填在這裡，格式 {d:'2028-10-09',t:'off|work',n:'名稱'}（off = 放假、work = 補班） */
+const CAL={year:2028,lunar:{2028:{chuxi:'2028-01-25',qingming:'2028-04-04',duanwu:'2028-05-28',zhongqiu:'2028-10-03'}},ramadan:['2028-01-28','2028-02-26'],extra:[]};
 /* 圖片路徑：不是完整網址（http、data: 或 / 開頭）的，會自動加上 SETTINGS.imageBase */
 const IMG=u=>!u||/^(https?:|data:|\/)/.test(u)?u:SETTINGS.imageBase+u;
 /* 地圖底圖：[圖磚網址, 版權文字]（OpenStreetMap） */
@@ -301,9 +321,9 @@ const updCost=()=>document.querySelectorAll('.cost').forEach(e=>e.textContent=co
 const TABS=['🏠 首頁','📍 景點地圖','✈️ 飛航資訊','✨ 願望清單','📅 行程規劃','🐫 自費行程','📝 問卷與匯出'];
 $('#nav').innerHTML=TABS.map((t,i)=>`<button class="nav-item" onclick="show(${i})">${t}${i==3?' <span id="bd" class="bd"></span>':''}</button>`).join('');
 function show(i){cur=i;document.querySelectorAll('.pg').forEach((p,k)=>p.classList.toggle('on',k==i));document.querySelectorAll('.nav-item').forEach((t,k)=>t.classList.toggle('active',k==i));
- const f=[,,rFlight,rWish,rPlan,rTours,rSurvey][i];f&&f();i==1&&setTimeout(()=>map.invalidateSize(),50);window.scrollTo(0,0);save()}
+ const f=[rCal,,rFlight,rWish,rPlan,rTours,rSurvey][i];f&&f();i==1&&setTimeout(()=>map.invalidateSize(),50);window.scrollTo(0,0);save()}
 /* 首頁 */
-$('#pg0').innerHTML=`<div class="relative flex flex-col items-center justify-center text-center" style="min-height:620px"><div id="herobg" style="position:absolute;inset:-40px -24px;background:center/cover no-repeat;opacity:0;transition:opacity 1.2s;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 38%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 38%,transparent 100%)"></div><div class="relative px-12 py-14" style="background:radial-gradient(ellipse at center,rgba(252,250,247,.88),rgba(252,250,247,0) 72%)"><div class="flex justify-center"><img src="https://img.icons8.com/pulsar-color/512w/pyramids.png" alt="金字塔" style="width:92px;height:92px" onerror="this.outerHTML=PYR"></div><h1 class="my-4"><span class="logo-t" style="font-size:132px">Egypt</span></h1><p id="herotxt" class="text-xl mt-3 max-w-2xl mx-auto" style="color:var(--tp)"></p><button id="herobtn" class="btn-terra mt-7 text-lg" onclick="show(1)"></button></div></div>`;
+$('#pg0').innerHTML=`<div class="relative flex flex-col items-center justify-center text-center" style="min-height:620px"><div id="herobg" style="position:absolute;inset:-40px -24px;background:center/cover no-repeat;opacity:0;transition:opacity 1.2s;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 38%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 38%,transparent 100%)"></div><div class="relative px-12 py-14" style="background:radial-gradient(ellipse at center,rgba(252,250,247,.88),rgba(252,250,247,0) 72%)"><div class="flex justify-center"><img src="https://img.icons8.com/pulsar-color/512w/pyramids.png" alt="金字塔" style="width:92px;height:92px" onerror="this.outerHTML=PYR"></div><h1 class="my-4"><span class="logo-t" style="font-size:132px">Egypt</span></h1><p id="herotxt" class="text-xl mt-3 max-w-2xl mx-auto" style="color:var(--tp)"></p><button id="herobtn" class="btn-terra mt-7 text-lg" onclick="show(1)"></button></div></div><div id="cal" class="mt-6"></div>`;
 $('#herotxt').textContent=SETTINGS.homeText;$('#herobtn').textContent=SETTINGS.homeButton;
 /* 地圖頁 */
 map=L.map('map',{maxZoom:19}).setView([27,31],6);
@@ -433,6 +453,46 @@ function buildText(){const v=S.sv,j=n=>(v[n]||[]).join('、'),L=[];
  L.push('','【每日行程】');S.days.forEach((d,i)=>{L.push('Day '+(i+1)+(d.free?'（自由行）':'')+'：'+(d.items.map(x=>byId(x).name).join(' → ')||'未安排'),'  三餐：早 '+(d.meal[0]||'未定')+'／午 '+(d.meal[1]||'未定')+'／晚 '+(d.meal[2]||'未定'),'  住宿：'+((d.stay||'未定')+' '+d.stayName).trim()+(d.note?'；'+d.note:''))});
  L.push('','【自費行程】',S.tours.map(i=>TOURS[i][0]).join('、')||'無','','【自由行天數】'+S.days.filter(d=>d.free).length+' 天','',costTxt(),'','【許願與補充留言】',v.wish||'無','','※ 價格與時間僅供參考，請以官方最新資訊為準。');return L.join('\n')}
 const pv=()=>{$('#pv')&&($('#pv').textContent=buildText())};
+/* 首頁行事曆：台灣放假日依《紀念日及節日實施條例》推算（資料在資料區的 CAL） */
+const UD=s=>{const p=s.split('-');return new Date(Date.UTC(+p[0],p[1]-1,+p[2]))};
+const uadd=(s,n)=>new Date(UD(s).getTime()+n*864e5).toISOString().slice(0,10);
+const udow=s=>UD(s).getUTCDay();
+const WK=['日','一','二','三','四','五','六'];
+const p2=n=>String(n).padStart(2,'0');
+function calcHol(y){const L=CAL.lunar[y];if(!L)return null;const H={},W={};
+ const put=(d,n)=>{H[d]=H[d]?{n:H[d].n+'・'+n,k:H[d].k}:{n:n,k:'hol'}};
+ [['01-01','開國紀念日'],['02-28','和平紀念日'],['05-01','勞動節'],['09-28','孔子誕辰紀念日・教師節'],['10-10','國慶日'],['10-25','光復節'],['12-25','行憲紀念日']].forEach(x=>put(y+'-'+x[0],x[1]));
+ put(L.qingming,'清明節');
+ let kid=y+'-04-04';if(kid==L.qingming)kid=udow(kid)==4?uadd(kid,1):uadd(kid,-1);put(kid,'兒童節');
+ put(L.duanwu,'端午節');put(L.zhongqiu,'中秋節');
+ ['春節假期（除夕前一日）','除夕','春節（初一）','春節（初二）','春節（初三）'].forEach((n,i)=>put(uadd(L.chuxi,i-1),n));
+ Object.keys(H).sort().forEach(d=>{const w=udow(d);if(w!=0&&w!=6)return;let t=d;do{t=uadd(t,w==6?-1:1)}while(udow(t)==0||udow(t)==6||H[t]);H[t]={n:'補假（'+H[d].n+'）',k:'sub'}});
+ (CAL.extra||[]).forEach(e=>{if(e.t=='off')H[e.d]={n:e.n,k:'adj'};if(e.t=='work')W[e.d]=e.n});
+ return{H,W}}
+function calBlocks(y,H,W){const out=[];let cur=null;
+ for(let d=uadd(y+'-01-01',-8);d<=y+'-12-31';d=uadd(d,1)){const w=udow(d),off=(w==0||w==6||H[d])&&!W[d];
+  if(off){cur=cur||[];cur.push(d)}else if(cur){out.push(cur);cur=null}}
+ cur&&out.push(cur);
+ return out.filter(b=>b.length>=3&&b.some(d=>H[d])&&b[b.length-1]>=y+'-01-01')}
+const fd=d=>{const p=d.split('-');return (+p[1])+'/'+(+p[2])+'（週'+WK[udow(d)]+'）'};
+function rCal(){const box=$('#cal');if(!box)return;const y=CAL.year,r=calcHol(y);
+ if(!r){box.innerHTML=`<div class="oasis-card p-7"><div class="empty">${y} 年的農曆節日日期尚未建立，請在資料區的 CAL.lunar 補上。</div></div>`;return}
+ const{H,W}=r,rm=CAL.ramadan,ms=S.sv.months||[];let months='';
+ for(let m=1;m<=12;m++){const n=new Date(Date.UTC(y,m,0)).getUTCDate();let cells='<div></div>'.repeat(udow(y+'-'+p2(m)+'-01'));
+  for(let d=1;d<=n;d++){const ds=y+'-'+p2(m)+'-'+p2(d),w=udow(ds),h=H[ds];let c='cal-d',tip='';
+   if(h){c+=h.k=='sub'?' sub':' hol';tip=h.n}else if(W[ds]){c+=' wk';tip='補班：'+W[ds]}else if(w==0||w==6)c+=' we';
+   if(rm&&ds>=rm[0]&&ds<=rm[1]){c+=' rm';tip+=(tip?'｜':'')+'埃及齋戒月（預估）'}
+   cells+=`<div class="${c}" title="${tip}">${d}${W[ds]?'<i>班</i>':''}</div>`}
+  const on=ms.includes(m+'月');
+  months+=`<div class="oasis-subtle rounded-2xl" style="padding:1rem 1.1rem;${on?'border:2px solid var(--terra)':''}"><div class="flex justify-between items-center mb-2"><b class="text-lg">${m} 月</b>${on?'<span class="tag">可接受月份</span>':''}</div><div class="cal-grid">${WK.map(x=>`<div class="sm">${x}</div>`).join('')}${cells}</div></div>`}
+ const list=Object.keys(H).sort().map(d=>`<div class="flex gap-3"><span style="min-width:7.5rem;color:var(--ts)">${d.slice(0,4)!=y?d.slice(0,4)+'/':''}${fd(d)}</span><span>${H[d].n}</span></div>`).join('');
+ const bl=calBlocks(y,H,W).map(b=>{const nm=[...new Set(b.filter(d=>H[d]).map(d=>H[d].n.replace(/（[^）]*）/g,'')))].join('、');return `<div class="flex gap-3"><span style="min-width:15rem"><b>${fd(b[0])} ～ ${fd(b[b.length-1])}</b></span><span><b style="color:var(--terra)">${b.length} 天</b>　<span class="sm">${nm}</span></span></div>`});
+ box.innerHTML=`<div class="oasis-card p-8"><div class="flex flex-wrap justify-between items-end gap-3 mb-4"><div><h2 class="text-xl font-bold">📅 ${y} 年行事曆　台灣放假日</h2><p class="sm">一次看整年，找出適合排長天數行程的連假與出發月份。滑過日期可看節日名稱。</p></div>
+ <div class="flex flex-wrap gap-x-5 gap-y-2 sm"><span><span class="cal-d hol sw">1</span> 放假日</span><span><span class="cal-d sub sw">1</span> 補假</span><span><span class="cal-d wk sw">1</span> 補班</span><span><span class="cal-d rm sw">1</span> 埃及齋戒月（預估）</span><span><span class="cal-d we sw">1</span> 週末</span></div></div>
+ <div class="cal-months">${months}</div>
+ <div class="grid gap-6 mt-6" style="grid-template-columns:repeat(auto-fit,minmax(420px,1fr))"><div class="oasis-subtle rounded-2xl p-6"><b class="text-lg">🧳 連續 3 天以上的假期（共 ${bl.length} 個）</b><div class="mt-3 space-y-1" style="line-height:1.8">${bl.join('')}</div></div>
+ <div class="oasis-subtle rounded-2xl p-6"><b class="text-lg">🗓️ 放假日一覽</b><div class="mt-3 space-y-1" style="line-height:1.8">${list}</div></div></div>
+ <p class="sm mt-5" style="line-height:1.9">依《紀念日及節日實施條例》與《政府機關配合紀念日與節日補假及調整放假處理要點》推算：放假日逢週六於前一個上班日補假、逢週日於次一個上班日補假；兒童節與清明節同日時，兒童節於前一日放假（逢週四則後一日）。<br>${y} 年的調整放假與補班日，須等行政院人事行政總處公告辦公日曆表（依規定於前一年 6 月 30 日前公告，最遲 8 月 31 日），公告後請填入 CAL.extra。農曆節日日期取自中央氣象署日曆資料表。</p></div>`}
 async function homeBg(){let u=IMG(SETTINGS.homeImage);if(!u){try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/Giza_pyramid_complex');const j=await r.json();u=j.thumbnail&&j.thumbnail.source.replace(/\/\d+px-/,'/1600px-')}catch(e){}}
  if(!u)return;const im=new Image();im.onload=()=>{const b=$('#herobg');b.style.backgroundImage=`url(${u})`;b.style.opacity=.6};im.src=u}
 rPills();applyRf();rDetail();show(0);save();homeBg();
