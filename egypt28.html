@@ -59,7 +59,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .ph img{width:100%;height:100%;object-fit:cover;display:block;margin:-.6rem;max-width:none;width:calc(100% + 1.2rem);height:calc(100% + 1.2rem)}
 .pinwrap{background:none;border:none}
 .pin{display:block;line-height:0;transform-origin:50% 100%;transition:transform .15s}
-.pin path{fill:#9A9387}.pin.w path{fill:#3B7A57}.pin.s path{fill:#C86D51}
+.pin path{fill:#9A9387}.pin.w path{fill:#3B7A57}.pin.m path{fill:#C59B27}.pin.s path{fill:#C86D51}
 .pin.s{transform:scale(1.3)}
 .pp-h{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px;font-size:15px;font-weight:700;line-height:1.4;color:var(--tp)}
 .pp-x{border:none;background:none;font-size:20px;line-height:1;color:var(--ts);cursor:pointer;padding:0 2px;display:flex;align-items:center}
@@ -78,6 +78,10 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .refdays{max-height:420px;overflow:auto;border:1px solid var(--bd);border-radius:16px;padding:.4rem 1.2rem;background:var(--bg-main)}
 .refdays div{padding:.6rem 0;border-bottom:1px solid var(--bd);line-height:1.85;font-size:16px}
 .refdays div:last-child{border-bottom:none}
+.plan-grid{display:grid;gap:1.25rem;grid-template-columns:minmax(420px,30%) minmax(0,1fr)}
+.plan-grid>*{min-width:0}
+.plan-grid select{max-width:100%}
+@media (max-width:1100px){.plan-grid{grid-template-columns:minmax(0,1fr)}}
 .cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.25rem}
 .cdesc{white-space:pre-line;font-size:15.5px;line-height:1.85;color:var(--ts)}
 .cal-months{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.25rem}
@@ -129,7 +133,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   <div id="mapbox" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
    <div class="lg:col-span-8 oasis-card p-4">
     <div id="map"></div>
-    <div class="sm mt-3 flex flex-wrap gap-8"><span><span class="pin s" style="display:inline-block;vertical-align:middle;transform:none"><svg style="display:inline-block;vertical-align:middle" width="16" height="21" viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20 12 32 12 32s12-12 12-20.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.7" r="4.6" fill="#fff"/></svg></span> 目前檢視</span><span><span class="pin w" style="display:inline-block;vertical-align:middle"><svg style="display:inline-block;vertical-align:middle" width="16" height="21" viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20 12 32 12 32s12-12 12-20.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.7" r="4.6" fill="#fff"/></svg></span> 已列入願望</span><span><span class="pin c" style="display:inline-block;vertical-align:middle"><svg style="display:inline-block;vertical-align:middle" width="16" height="21" viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20 12 32 12 32s12-12 12-20.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.7" r="4.6" fill="#fff"/></svg></span> 候選景點</span></div>
+    <div class="sm mt-3 flex flex-wrap gap-8"><span><span class="pin s" style="display:inline-block;vertical-align:middle;transform:none"><svg style="display:inline-block;vertical-align:middle" width="16" height="21" viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20 12 32 12 32s12-12 12-20.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.7" r="4.6" fill="#fff"/></svg></span> 目前檢視</span><span><span class="pin m" style="display:inline-block;vertical-align:middle"><svg style="display:inline-block;vertical-align:middle" width="16" height="21" viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20 12 32 12 32s12-12 12-20.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.7" r="4.6" fill="#fff"/></svg></span> 我的願望清單（預設首選）</span><span><span class="pin w" style="display:inline-block;vertical-align:middle"><svg style="display:inline-block;vertical-align:middle" width="16" height="21" viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20 12 32 12 32s12-12 12-20.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.7" r="4.6" fill="#fff"/></svg></span> 已列入願望（自己勾選）</span><span><span class="pin c" style="display:inline-block;vertical-align:middle"><svg style="display:inline-block;vertical-align:middle" width="16" height="21" viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20 12 32 12 32s12-12 12-20.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.7" r="4.6" fill="#fff"/></svg></span> 候選景點</span></div>
    </div>
    <aside id="detail" class="lg:col-span-4 oasis-card p-6" style="max-height:700px;overflow:auto"></aside>
   </div>
@@ -195,7 +199,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
  【6-4】REFS（參考行程）：[{title:'標題', note:'說明', days:['Day 1：…','Day 2：…']}]，顯示在「行程規劃」上方的可折疊區塊；
    「帶入行程規劃」會把每天的文字寫進該天的「備註」欄（不動已排入的景點）。
  【7】樣式：導覽列字級在 CSS 的 .nav-item；頁面最大寬度為 header 內層與 main 共用的 max-w-[1600px] w-full px-8（兩處要一起改才會對齊）；導覽按鈕以 justify-between 在 #nav 內平均分布、切齊右側邊界（視窗 1450px 以下會自動縮小按鈕字級與內距，避免換行）；導覽列放不下時會自動換行，不會被裁切；
-   輸入框與下拉選單為 body input／select／textarea 的統一規則（前面加 body 是為了蓋過 Tailwind 的重置樣式）；氣泡框為 .leaflet-popup-* 與 .pp-*；行事曆顏色為 .cal-d（週末 .we、放假日 .hol、補假 .sub）；自費行程與店家的卡片格為 .cardgrid。
+   輸入框與下拉選單為 body input／select／textarea 的統一規則（前面加 body 是為了蓋過 Tailwind 的重置樣式）；氣泡框為 .leaflet-popup-* 與 .pp-*；圖釘顏色為 .pin（.s 目前檢視、.m 我的願望清單、.w 自己勾選、預設灰色為候選）；行程規劃左右欄比例為 .plan-grid 的 grid-template-columns；行事曆顏色為 .cal-d（週末 .we、放假日 .hol、補假 .sub）；自費行程與店家的卡片格為 .cardgrid。
    程式區內可改的選項：MEALS（三餐選項）、STAYS（住宿類型）、rSurvey 內的 cb('…',[…])（問卷選項）、LABELS（地圖中文地名）
  【8】字型與圖示：Egypt 標題用 Google Fonts 的 Rubik Dirt（連網載入，失敗時退回 Impact），顏色改 CSS 變數 --title（目前深棕 #5E4636，可改深綠 #2F5D46 等）；
    左上角金字塔圖示為 Icons8（頁尾已附連結，更換網址在 header 的 <img>）。
@@ -207,6 +211,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
  【10】資料來源：票價與開放時間取自 egymonuments.com（查詢日 2026-12-04）；航班取自航空公司官網與航班資料網站。
    以上皆僅供參考，請以官方最新資訊為準。
  【11】版本紀錄
+   v14：每日「交通／備註」獨立一行並滿版；地圖新增第 4 種圖釘（我的願望清單，法老金）與圖例；「未排入的景點」加 ⭐ 標示；行程規劃左右欄改為左 30%（最小 420px）、右側不超出畫面。
    v13：新增 MY_WISH 預設願望清單（景點 42 項）與「⭐ 我的願望清單」標籤；KEY 改 egypt_v13 並加入版本合併；行程規劃上方新增可折疊的 20 日與 9 日參考行程（可複製、可帶入備註）；每天備註改為多行輸入框。
    v12：header 內層與 main 使用相同寬度與左右留白；Logo 組固定最左；導覽列改為 justify-between 平均分布並切齊右邊界。
    v11：新增「店家與美食」分頁（照片／簡介／連結，勾選列入匯出）；自費行程加照片／簡介／連結；氣泡框與詳細介紹加 Google 地圖連結；年曆週末改為紅底色。
@@ -435,7 +440,7 @@ AT.forEach(a=>{const m=L.marker([a.lat,a.lng],{icon:pinIcon('c')});
  m.bindTooltip(a.name,{direction:'top',offset:[0,-32]});
  m.bindPopup(`<div class="pp"><div class="pp-h"><span>${a.name}</span><button class="pp-x" onclick="map.closePopup()" aria-label="關閉">×</button></div><div class="pp-b"><button class="btn-terra" onclick="pick('${a.id}')">詳細介紹</button><button class="btn-line" onclick="tglWish('${a.id}')">加入/移除</button><a class="btn-line" style="text-decoration:none" href="${gmapUrl(a)}" target="_blank" rel="noopener">Google 地圖</a></div></div>`,{closeButton:false,minWidth:250});
  m.on('click',()=>pick(a.id));mk[a.id]=m});
-function styleMk(){AT.forEach(a=>{const w=S.wish.includes(a.id),s=sel==a.id;mk[a.id].setIcon(pinIcon(s?'s':w?'w':'c')).setZIndexOffset(s?1000:w?500:0)})}
+function styleMk(){AT.forEach(a=>{const w=S.wish.includes(a.id),s=sel==a.id;const m=mineIds.has(a.id);mk[a.id].setIcon(pinIcon(s?'s':m?'m':w?'w':'c')).setZIndexOffset(s?1000:m?700:w?500:0)})}
 function applyRf(){lg.clearLayers();AT.filter(a=>!rf||a.region==rf).forEach(a=>lg.addLayer(mk[a.id]));styleMk()}
 function rPills(){$('#pills').innerHTML=`<button class="pill ${rf?'':'on'}" onclick="setRf('')">全部景點</button>`+Object.keys(REGIONS).map(k=>`<button class="pill ${rf==k?'on':''}" onclick="setRf('${k}')">${REGIONS[k][0]}</button>`).join('')}
 function setRf(k){rf=k;rPills();applyRf();rList();const l=AT.filter(a=>!k||a.region==k).map(a=>[a.lat,a.lng]);l.length&&$('#mapbox').style.display!='none'&&map.fitBounds(l,{padding:[40,40],maxZoom:k?9:6})}
@@ -521,12 +526,12 @@ function refImport(k){const r=REFS[k];if(!confirm('會把 Day 1～Day '+r.days.l
  while(S.days.length<r.days.length)S.days.push(mkDay());r.days.forEach((t,i)=>S.days[i].note=t);save();rPlan();toast('已帶入 '+r.days.length+' 天的參考文字')}
 const refHtml=()=>`<div class="grid gap-3 mb-5">`+REFS.map((r,k)=>`<details class="oasis-card" ${refOpen[k]?'open':''} ontoggle="refOpen[${k}]=this.open"><summary class="refsum">📖 ${esc(r.title)}　<span class="sm">共 ${r.days.length} 天・點擊展開／收合</span></summary><div class="refbody">${r.note?`<p class="sm mb-3">${esc(r.note)}</p>`:''}<div class="refdays">${r.days.map(d=>`<div>${esc(d)}</div>`).join('')}</div><div class="flex flex-wrap gap-3 mt-5"><button class="btn-oasis" onclick="refCopy(${k})">📋 複製文字</button><button class="btn-terra" onclick="refImport(${k})">⬇️ 帶入行程規劃（寫入每天備註）</button></div></div></details>`).join('')+`</div>`;
 function rPlan(){const used=S.days.flatMap(d=>d.items),pool=S.wish.filter(x=>!used.includes(x));
- const card=id=>`<div draggable="true" ondragstart="dr(event,'${id}')" class="chip"><span style="color:var(--gold)">⋮⋮</span> ${byId(id).name}${(S.ex[id]||[]).length?' <span class="tag">加價×'+S.ex[id].length+'</span>':''}</div>`;
- let h=refHtml()+`<div class="grid gap-5" style="grid-template-columns:290px 1fr"><div class="oasis-card p-5 drop self-start" ondragover="event.preventDefault()" ondrop="drop(event,-1)"><b>📋 未排入的景點</b><p class="sm mb-2">拖回此處可取消排入</p>${pool.map(card).join('')||'<div class="empty">目前沒有未排入的景點</div>'}</div><div><h2 class="text-xl font-bold mb-3">📅 行程規劃</h2>`;
+ const card=id=>`<div draggable="true" ondragstart="dr(event,'${id}')" class="chip"><span style="color:var(--gold)">⋮⋮</span> ${mineIds.has(id)?'⭐ ':''}${byId(id).name}${(S.ex[id]||[]).length?' <span class="tag">加價×'+S.ex[id].length+'</span>':''}</div>`;
+ let h=refHtml()+`<div class="plan-grid"><div class="oasis-card p-5 drop self-start" ondragover="event.preventDefault()" ondrop="drop(event,-1)"><b>📋 未排入的景點</b><p class="sm mb-2">拖回此處可取消排入</p>${pool.map(card).join('')||'<div class="empty">目前沒有未排入的景點</div>'}</div><div><h2 class="text-xl font-bold mb-3">📅 行程規劃</h2>`;
  S.days.forEach((d,i)=>{h+=`<div class="oasis-card p-6 mb-5" style="${d.free?'border:2px dashed var(--oasis)':''}"><div class="flex flex-wrap items-center gap-3 mb-2"><span class="badge btn-terra" style="cursor:default">Day ${i+1}</span><label class="pill"><input type="checkbox" ${d.free?'checked':''} onchange="setD(${i},'free',this.checked);rPlan()"> 自由行日</label><span class="sm">景點 ${d.items.length} 個</span>${d.items.length>SETTINGS.maxPerDay?'<span class="tag">景點偏多</span>':''}<button class="btn-line ml-auto" onclick="if(confirm('刪除 Day ${i+1}？')){S.days.splice(${i},1);save();rPlan()}">刪除</button></div>
  <div class="drop oasis-subtle rounded-2xl p-3" ondragover="event.preventDefault()" ondrop="drop(event,${i})">`+(d.items.map((id,k)=>(k?`<div class="sm ml-4" style="color:var(--terra)">↓ 直線約 ${Math.round(dist(byId(d.items[k-1]),byId(id)))} 公里</div>`:'')+`<div ondragover="event.preventDefault()" ondrop="drop(event,${i},${k})">${card(id)}</div>`).join('')||'<div class="empty">把景點拖到這裡<br>即可排入這一天</div>')+`</div>
  <div class="grid grid-cols-3 gap-3 mt-3">${['🍳 早餐','🥙 午餐','🍽️ 晚餐'].map((n,k)=>`<div class="sm">${n}<br>${sel2(MEALS,d.meal[k],`S.days[${i}].meal[${k}]=this.value;save()`)}</div>`).join('')}</div>
- <div class="flex flex-wrap gap-2 mt-3 items-center"><span class="sm">🛏️ 住宿</span>${sel2(STAYS,d.stay,`setD(${i},'stay',this.value)`)}<input class="w-56" placeholder="住宿名稱" value="${d.stayName}" oninput="setD(${i},'stayName',this.value)"><textarea rows="3" class="flex-1" style="min-width:24rem" placeholder="交通／備註（河輪、班機、臥舖火車、包車）" oninput="setD(${i},'note',this.value)">${esc(d.note)}</textarea></div></div>`});
+ <div class="flex flex-wrap gap-2 mt-3 items-center"><span class="sm">🛏️ 住宿</span>${sel2(STAYS,d.stay,`setD(${i},'stay',this.value)`)}<input class="w-56" placeholder="住宿名稱" value="${d.stayName}" oninput="setD(${i},'stayName',this.value)"></div><textarea rows="4" class="w-full mt-3" style="display:block" placeholder="交通／備註（河輪、班機、臥舖火車、包車）" oninput="setD(${i},'note',this.value)">${esc(d.note)}</textarea></div>`});
  $('#pg4').innerHTML=h+`<button class="btn-terra" onclick="S.days.push(mkDay());save();rPlan()">＋ 新增一天</button></div></div>`}
 /* 自費行程 */
 const phBox=(u,n)=>`<div class="ph" style="height:${u?190:96}px;margin-bottom:1rem">${u?imgTag(IMG(u),n):'📷 尚無照片　可在資料區的 image 欄位填入'}</div>`;
