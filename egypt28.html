@@ -82,18 +82,24 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .plan-grid>*{min-width:0}
 .plan-grid select{max-width:100%}
 @media (max-width:1100px){.plan-grid{grid-template-columns:minmax(0,1fr)}}
+.phd{border-radius:16px;overflow:hidden;background:var(--bg-subtle);border:1px solid var(--bd);margin-bottom:1rem}
+.phd img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;margin:0 auto}
+.phn{padding:1.4rem 1rem;text-align:center;color:var(--ts);font-size:15px;line-height:1.8}
 .cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.25rem}
 .cdesc{white-space:pre-line;font-size:15.5px;line-height:1.85;color:var(--ts)}
 .cal-months{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.25rem}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;text-align:center}
-.cal-d{width:38px;height:38px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:15px;border-radius:999px;position:relative;cursor:default}
+.cal-d{margin:0 2px;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;line-height:1.2;border-radius:14px;position:relative;cursor:default}
+.cal-d small{font-size:12px;color:var(--ts);line-height:1.1;margin-top:2px}
+.cal-d.hol small{color:rgba(255,255,255,.9)}
+.cal-d.we small,.cal-d.sub small{color:#A8452C}
 .cal-d.we{background:rgba(200,109,81,.2);color:#A8452C;font-weight:700}
 .cal-d.hol{background:var(--terra);color:#fff;font-weight:700}
 .cal-d.sub{background:rgba(200,109,81,.16);color:var(--terra);font-weight:700;border:1px dashed var(--terra)}
 .cal-d.wk{border:1px dashed var(--tp)}
 .cal-d i{font-style:normal;position:absolute;top:-3px;right:0;font-size:11px;color:var(--tp)}
 .cal-d.rm:after{content:"";position:absolute;left:24%;right:24%;bottom:3px;height:3px;border-radius:3px;background:var(--oasis)}
-.cal-d.sw{display:inline-flex;width:26px;height:26px;margin:0 .3rem 0 0;vertical-align:middle;font-size:13px}
+.cal-d.sw{display:inline-flex;flex-direction:row;width:26px;height:26px;min-height:0;margin:0 .3rem 0 0;border-radius:999px;vertical-align:middle;font-size:13px}
 .maplbl{background:none;border:none}
 .maplbl span{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;font-size:14px;font-weight:700;color:#7a6f5d;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .maplbl.sea span{color:#4f7f95;letter-spacing:.2em}
@@ -153,7 +159,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
  <section id="pg6" class="pg"></section>
  <section id="pg7" class="pg"></section>
 </main>
-<footer class="no-print text-center sm py-8">圖示：<a href="https://icons8.com" target="_blank">Icons8</a>　·　地圖資料 © OpenStreetMap 貢獻者　·　景點照片取自維基百科</footer>
+<footer class="no-print text-center sm py-8">圖示：<a href="https://icons8.com" target="_blank">Icons8</a>　·　地圖資料 © OpenStreetMap 貢獻者</footer>
 <div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -177,10 +183,8 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
      ticket   外國成人票價（埃鎊，數字；0 = 含在主景點票價內；null = 待確認）
      hours    開放時間文字（可用 H('07:00','16:00') 產生「07:00 起，最後入場 16:00」）
      link     官方連結
-     image    景點照片（完整網址，或自己上傳到 images 資料夾的檔名如 'karnak.jpg'；填了就優先使用）；不填會自動取維基百科圖片
-     wiki     維基百科條目名稱（英文，多個備選用 | 分隔）；上方 WIKI 區可依景點名稱統一設定
+     image    景點照片（完整網址，或自己上傳到 images 資料夾的檔名如 'karnak.jpg'；填了就優先使用）；不填則顯示「尚無照片」
      extras   加價項目 [['名稱',價格,'說明'],...]
-     photo    拍照／攝影許可 [價格,'說明']
      gmap     Google 地圖連結（完整網址）或搜尋文字；不填就用座標開啟（座標為約略值時，建議填搜尋文字讓位置更準）
    範例：A('cairo','新景點',30.0,31.2,'簡介',{ticket:200,hours:H('09:00','17:00'),image:'https://…/a.jpg',extras:[['內部參觀',100,'']]});
    地區代碼：見下方 REGIONS（可改名稱與顏色）。座標為約略值，請自行校正。
@@ -190,7 +194,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
    整段中間時間不明但知道全程時，可填 ov:{dep,arr,d}。飛行時間、轉機停留、總時間由程式依時差自動計算。
  【5】AP（機場代碼：[名稱, 時區]）、AIRPORTS（埃及國內機場清單）
  【6】TOURS（自費行程）：[名稱, 區域, 時長, 價格(埃鎊), {desc:'簡介', image:'照片（網址或 images 內檔名）', link:'相關連結'}]；價格填 null 顯示「待確認」，第 5 項可省略。
- 【6-2】SHOPS（店家與美食）：{n:'店名', area:'區域', type:'類型', desc:'簡介（可用 \\n 換行）', image:'照片', link:'相關連結'}；沒有金額欄位，勾選的店家會列入匯出。範例資料請自行替換。
+ 【6-2】SHOPS（店家與美食）：{n:'店名', area:'區域', type:'類型', desc:'簡介（可用 \\n 換行）', image:'照片', link:'相關連結', gmap:'Google 地圖連結或搜尋文字（不填就用「店名＋區域」搜尋）'}；沒有金額欄位，勾選的店家會列入匯出。範例資料請自行替換。
  【6-1】CAL（首頁行事曆）：year 年度；lunar 該年農曆節日的西曆日期；ramadan 埃及齋戒月起訖；extra 公告後的調整放假與補班。
    換年度時：改 year，並在 lunar 補上該年的四個日期（除夕、清明、端午、中秋）。放假日與補假由程式依法規自動推算。
  【6-3】MY_WISH（我的願望清單預設）：places／tours／shops 填名稱（需與資料完全一致），打開網頁的人一開始就會看到這些項目被勾選，卡片上有「⭐ 我的願望清單」標籤。
@@ -211,6 +215,9 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
  【10】資料來源：票價與開放時間取自 egymonuments.com（查詢日 2026-12-04）；航班取自航空公司官網與航班資料網站。
    以上皆僅供參考，請以官方最新資訊為準。
  【11】版本紀錄
+   v16：詳細介紹照片依原比例完整顯示（最高 420px）；新增地區「吉薩（與開羅分開）、馬特魯、基納、索哈傑」，丹達拉歸基納、阿拜多斯歸索哈傑；首頁行事曆日期下方加農曆（lunarMonths）；店家加 Google 地圖按鈕；問卷新增可接受自由日天數。
+       注意：新景點請一律加在 ATTRACTIONS 最後面（景點代號依順序編號，插在中間會讓舊訪客已存的勾選錯位）。
+   v15：移除維基百科自動抓圖（WIKI、wiki 欄位、egypt_img 快取）；景點照片只讀 image 欄位；移除拍照／攝影許可欄位與勾選。
    v14：每日「交通／備註」獨立一行並滿版；地圖新增第 4 種圖釘（我的願望清單，法老金）與圖例；「未排入的景點」加 ⭐ 標示；行程規劃左右欄改為左 30%（最小 420px）、右側不超出畫面。
    v13：新增 MY_WISH 預設願望清單（景點 42 項）與「⭐ 我的願望清單」標籤；KEY 改 egypt_v13 並加入版本合併；行程規劃上方新增可折疊的 20 日與 9 日參考行程（可複製、可帶入備註）；每天備註改為多行輸入框。
    v12：header 內層與 main 使用相同寬度與左右留白；Logo 組固定最左；導覽列改為 justify-between 平均分布並切齊右邊界。
@@ -230,49 +237,40 @@ const SETTINGS={rate:0.65,maxPerDay:5,homeImage:'',homeTitle:'',imageBase:'image
    year   ：顯示的年度
    lunar  ：各年度農曆節日的西曆日期（需手動填，來源：中央氣象署日曆資料表）chuxi 除夕、qingming 清明、duanwu 端午、zhongqiu 中秋
    ramadan：埃及齋戒月（預估）起訖日；填 null 則不顯示
+   lunarMonths：農曆各月初一的西曆日期 [初一日期, 月名, 該月天數]，用來在日期下方顯示農曆（已含 2027/11～2029/1；換年度時需補上）
    extra  ：行政院公告辦公日曆表後，把調整放假／補班填在這裡，格式 {d:'2028-10-09',t:'off|work',n:'名稱'}（off = 放假、work = 補班） */
-const CAL={year:2028,lunar:{2028:{chuxi:'2028-01-25',qingming:'2028-04-04',duanwu:'2028-05-28',zhongqiu:'2028-10-03'}},ramadan:['2028-01-28','2028-02-26'],extra:[]};
+const CAL={year:2028,lunar:{2028:{chuxi:'2028-01-25',qingming:'2028-04-04',duanwu:'2028-05-28',zhongqiu:'2028-10-03'}},ramadan:['2028-01-28','2028-02-26'],extra:[],
+ lunarMonths:[['2027-11-28','十一月',30],['2027-12-28','臘月',29],['2028-01-26','正月',30],['2028-02-25','二月',30],['2028-03-26','三月',30],['2028-04-25','四月',29],['2028-05-24','五月',30],['2028-06-23','閏五月',29],['2028-07-22','六月',29],['2028-08-20','七月',30],['2028-09-19','八月',29],['2028-10-18','九月',29],['2028-11-16','十月',30],['2028-12-16','十一月',30]]};
 /* 圖片路徑：不是完整網址（http、data: 或 / 開頭）的，會自動加上 SETTINGS.imageBase */
 const IMG=u=>!u||/^(https?:|data:|\/)/.test(u)?u:SETTINGS.imageBase+u;
 /* 地圖底圖：[圖磚網址, 版權文字]（OpenStreetMap） */
 const BASEMAP=['https://tile.openstreetmap.org/{z}/{x}/{y}.png','© OpenStreetMap contributors'];
-const REGIONS={cairo:['開羅/吉薩','#B8891A'],alex:['亞歷山卓','#2E8B84'],luxor:['路克索','#C86D51'],aswan:['亞斯文','#3A6EA5'],abu:['阿布辛貝','#8A5BA8'],desert:['白沙漠/撒哈拉','#B7791F'],siwa:['錫瓦','#3B7A57'],sinai:['西奈','#8C5A3C'],red:['紅海','#1F7FB0']};
+const REGIONS={cairo:['開羅','#B8891A'],giza:['吉薩','#9C6B2E'],alex:['亞歷山卓','#2E8B84'],matruh:['馬特魯','#2AA5C9'],sohag:['索哈傑','#6E7F2A'],qena:['基納','#C0398F'],luxor:['路克索','#C86D51'],aswan:['亞斯文','#3A6EA5'],abu:['阿布辛貝','#8A5BA8'],desert:['白沙漠/撒哈拉','#B7791F'],siwa:['錫瓦','#3B7A57'],sinai:['西奈','#8C5A3C'],red:['紅海','#1F7FB0']};
 const U=s=>'https://egymonuments.com/details/'+s;
 const H=(o,l)=>o+' 起，最後入場 '+l;
 const HV='06:00 起，最後入場 夏季 17:00／冬季 16:00';
-/* 景點照片預設來源：維基百科條目（名稱對應景點名稱），可自行改 */
-const WIKI={'埃及博物館（解放廣場）':'Egyptian Museum','大埃及博物館':'Grand Egyptian Museum','國家文明博物館（NMEC）':'National Museum of Egyptian Civilization','吉薩金字塔區':'Giza pyramid complex','階段金字塔區（薩卡拉）':'Pyramid of Djoser|Saqqara','黛安娜古董市集':'Downtown Cairo','Zamalek 區小店':'Zamalek','哈利利市集（晚上）':'Khan el-Khalili','薩拉丁城堡與穆罕默德阿里清真寺':'Cairo Citadel|Mosque of Muhammad Ali','洞穴教堂':'Monastery of Saint Simon the Tanner|Cairo',
-'Kom el Shoqafa 地下墓穴':'Catacombs of Kom El Shoqafa','龐培柱（塞拉皮斯神殿遺址）':"Pompey's Pillar",'亞歷山大圖書館':'Bibliotheca Alexandrina','羅馬圓形劇場':'Kom el-Dikka|Alexandria',
-'路克索神廟':'Luxor Temple','卡納克神廟':'Karnak','克努姆神廟（艾斯那）':'Temple of Esna|Esna','丹達拉神廟（哈托爾）':'Dendera Temple complex','阿拜多斯神廟（塞提一世）':'Abydos, Egypt','哈布城神廟':'Medinet Habu (temple)|Medinet Habu','拉美西斯二世神廟（Ramesseum）':'Ramesseum','帝王谷':'Valley of the Kings','皇后谷':'Valley of the Queens','孟農神像':'Colossi of Memnon','路克索市集':'Luxor',
-'菲萊神廟':'Philae','貴族墓（亞斯文）':'Qubbet el-Hawa|Aswan','艾德福神廟':'Temple of Edfu|Edfu','康翁波神廟':'Kom Ombo Temple|Kom Ombo','未完成的方尖碑':'Unfinished obelisk','努比亞村與帆船（Felucca）':'Felucca|Aswan','尼羅河水閘門':'Aswan Low Dam',
-'阿布辛貝神殿':'Abu Simbel temples','奈菲爾塔莉神廟':'Abu Simbel temples','納賽爾湖':'Lake Nasser',
-'白沙漠':'White Desert National Park|White Desert (Egypt)','黑沙漠':'Black Desert (Egypt)|Bahariya Oasis','黃沙漠':'Bahariya Oasis','水晶山':'Crystal Mountain (Egypt)|Bahariya Oasis',
-'錫瓦鹽湖':'Siwa Oasis','亡者之山':'Gebel al-Mawta|Siwa Oasis','夏利城堡':'Shali, Egypt|Siwa Oasis','阿蒙神殿':'Aghurmi|Siwa Oasis','法特納湖':'Siwa Oasis','埃及豔后浴池':'Siwa Oasis','Temple of Umm Ubayd':'Temple of Umm Ubayda|Siwa Oasis','Gabal Dakrur':'Siwa Oasis','哈亞特・西瓦溫泉':'Siwa Oasis','Bir Wahed 硫磺溫泉':'Siwa Oasis',
-'Small Canyon':'Sinai Peninsula','彩虹峽谷':'Coloured Canyon|Sinai Peninsula','西奈山看日出':'Mount Sinai',"聖凱薩琳修道院":"Saint Catherine's Monastery",'懸崖酒吧':'Dahab|Sinai Peninsula',
-'吉夫頓島（赫爾格達）':'Giftun Islands|Hurghada','穆罕默德角國家公園':'Ras Muhammad National Park|Ras Mohammed National Park','納馬灣（沙姆沙伊赫）':'Naama Bay|Sharm El Sheikh'};
 const AT=[];
-function A(r,name,lat,lng,desc,o){const x=Object.assign({id:'a'+(AT.length+1),region:r,name,lat,lng,desc:desc||'簡介待補',ticket:null,hours:'待確認',link:'',image:'',wiki:WIKI[name]||'',extras:[],photo:[null,'官網註明多數景點手機拍照免費；相機／攝影機許可費用待確認']},o||{});x.image=IMG(x.image);AT.push(x)}
+function A(r,name,lat,lng,desc,o){const x=Object.assign({id:'a'+(AT.length+1),region:r,name,lat,lng,desc:desc||'簡介待補',ticket:null,hours:'待確認',link:'',image:'',extras:[]},o||{});x.image=IMG(x.image);AT.push(x)}
 /* --- ATTRACTIONS --- */
 A('cairo','埃及博物館（解放廣場）',30.0478,31.2336,'收藏大量法老時期文物的老牌博物館。',{ticket:550,hours:H('09:00','16:00'),link:U('EgyptianMuseum')});
-A('cairo','大埃及博物館',29.9942,31.1190,'位於吉薩金字塔旁，圖坦卡門文物主要展出地。',{link:'https://visit-gem.com'});
+A('giza','大埃及博物館',29.9942,31.1190,'位於吉薩金字塔旁，圖坦卡門文物主要展出地。',{link:'https://visit-gem.com'});
 A('cairo','國家文明博物館（NMEC）',30.0083,31.2495,'展出皇家木乃伊與埃及文明演進。',{link:'https://egymonuments.com/nmec'});
-A('cairo','吉薩金字塔區',29.9792,31.1342,'三大金字塔與獅身人面像，可騎駱駝。',{ticket:700,hours:H('07:00','16:00'),link:U('Pyramids'),extras:[['古夫金字塔內部',null,'官網未列，待確認'],['卡夫拉金字塔內部',null,'官網未列，待確認'],['孟卡拉金字塔內部',null,'官網未列，待確認'],['太陽船博物館',null,'官網未列，待確認']]});
-A('cairo','階段金字塔區（薩卡拉）',29.8713,31.2165,'左塞爾階梯金字塔，埃及最早的大型石造建築。',{ticket:600,hours:H('08:00','16:00'),link:U('SaqqaraMonuments')});
+A('giza','吉薩金字塔區',29.9792,31.1342,'三大金字塔與獅身人面像，可騎駱駝。',{ticket:700,hours:H('07:00','16:00'),link:U('Pyramids'),extras:[['古夫金字塔內部',null,'官網未列，待確認'],['卡夫拉金字塔內部',null,'官網未列，待確認'],['孟卡拉金字塔內部',null,'官網未列，待確認'],['太陽船博物館',null,'官網未列，待確認']]});
+A('giza','階段金字塔區（薩卡拉）',29.8713,31.2165,'左塞爾階梯金字塔，埃及最早的大型石造建築。',{ticket:600,hours:H('08:00','16:00'),link:U('SaqqaraMonuments')});
 A('cairo','黛安娜古董市集',30.0526,31.2380,'古董與舊物市集。',{hours:'僅週六'});
 A('cairo','Zamalek 區小店',30.0626,31.2197,'尼羅河島上的咖啡館與設計小店。');
 A('cairo','哈利利市集（晚上）',30.0478,31.2625,'老城區傳統市集，晚上較熱鬧。');
 A('cairo','薩拉丁城堡與穆罕默德阿里清真寺',30.0287,31.2599,'可俯瞰開羅市景。',{ticket:550,hours:'夏季 09:00／冬季 08:00 起，最後入場 16:00',link:U('SalahEldinCitadel')});
 A('cairo','洞穴教堂',30.0210,31.2967,'開山鑿成的大型露天教堂。');
 A('alex','Kom el Shoqafa 地下墓穴',31.1802,29.8962,'羅馬時期的埃及、希臘、羅馬混合風格墓穴。',{ticket:200,hours:H('09:00','16:00'),link:U('KomelShoqafaCatacombs')});
-A('alex','龐培柱（塞拉皮斯神殿遺址）',31.1819,29.8964,'龐培柱是埃及亞歷山大港的一根羅馬凱旋柱，也是當時羅馬帝國首都羅馬和君士坦丁堡以外最大的一根凱旋柱，使用整片紅色亞斯文花崗岩建造，採用科林斯柱式。',{ticket:200,hours:H('9:00','16:00'),link:U('SerapeumofAlexandria'),image:'https://upload.wikimedia.org/wikipedia/commons/5/52/Pompey%27s_Pillar_with_Sphinx.jpg',gmap:'https://www.google.com/maps/place/%E9%BE%90%E5%9F%B9%E6%9F%B1/data=!4m2!3m1!1s0x14f5c3c5a2084c55:0xba01b18741829299'});
-A('alex','亞歷山大圖書館',31.2089,29.9092,'曾是世界上最大的圖書館。由埃及托勒密王朝的國王托勒密一世在公元前3世紀所建造，後來慘遭火災，因而被摧毀。在公元2002年於原址附近重新建立的新亞歷山卓圖書館，則是地中海沿岸主要的圖書館及文化中心之一。',{ticket:300,hours:'週日～週四 ' + H('10:00','19:00') + ';週五休館；週六 ' + H('10:00','14:00'),link:'https://www.bibalex.org/en/default',image:'https://www.bibalex.org//Attachments/Gallery/Large/2022082914504572876_.jpg',extras:[['主圖書館',150],['古物博物館',100],['古物博物館攝影門票',250],['手稿博物館',60]],gmap:'https://www.google.com/maps/place/%E4%BA%9E%E6%AD%B7%E5%B1%B1%E5%A4%A7%E5%9C%96%E6%9B%B8%E9%A4%A8/data=!4m2!3m1!1s0x14f5c38a0562fe85:0xa34cc632ec23e7'});
+A('alex','龐培柱（塞拉皮斯神殿遺址）',31.1822,29.8967,'紅色花崗岩巨柱。',{ticket:200,hours:H('09:00','16:00'),link:U('SerapeumofAlexandria')});
+A('alex','亞歷山大圖書館',31.2089,29.9092,'現代圖書館建築。',{hours:'週五休館（其他時間待確認）'});
 A('alex','羅馬圓形劇場',31.1947,29.9046,'Kom el-Dikka 的羅馬時期劇場遺跡。',{ticket:200,hours:H('09:00','16:00'),link:U('RomanAmphitheatre')});
- A('alex','奎貝堡',31.2142,29.8856,'位於埃及亞歷山卓，臨地中海的一處岬角上，於西元1480年完工。原址為古代世界七大奇蹟之一的亞歷山大燈塔，1303年的大地震中，燈塔遭到毀壞；1480年，當時的馬木魯克蘇丹奎特拜為了抵抗外來侵略，使用燈塔遺留下來的石料在燈塔的遺址上建造了奎貝堡',{ticket:200,hours:'夏季' + H('09:00','19:00')+'；冬季' + H('09:00','17:00'),link:U('CitadelofQaitbay'),image:'https://egymonuments.com/storage/events/May2024/5jK5ipuPVj9xqgfF3Ekf.jpg',gmap:'https://www.google.com/maps/place/%E5%A5%8E%E8%B2%9D%E5%A0%A1/data=!4m2!3m1!1s0x14f5c352282911bb:0xe59f8308f8b23d1f'});
 A('luxor','路克索神廟',25.6996,32.6391,'市區內的大型神廟，夜間點燈。',{ticket:500,hours:H('06:00','19:00'),link:U('LuxorTemple')});
 A('luxor','卡納克神廟',25.7188,32.6573,'規模最大的古埃及神廟群，有多柱廳。',{ticket:600,hours:H('06:00','16:00'),link:U('KarnakTemple')});
 A('luxor','克努姆神廟（艾斯那）',25.2930,32.5545,'供奉克努姆，位於路克索南方。',{ticket:200,hours:'週日、二、五 07:00–18:00；週六、一、三、四 07:00 起，最後入場 16:00',link:U('EsnaTemple')});
-A('luxor','丹達拉神廟（哈托爾）',26.1417,32.6702,'供奉哈托爾，天花板彩繪保存良好。',{ticket:300,hours:H('07:00','16:00'),link:U('DandarahTemple'),extras:[['地下墓室',null,'官網未列，待確認'],['頂樓（屋頂）',null,'官網未列，待確認']]});
-A('luxor','阿拜多斯神廟（塞提一世）',26.1850,31.9190,'浮雕精美，有阿拜多斯王表。',{ticket:260,hours:H('07:00','16:00'),link:U('AbydosTemple')});
+A('qena','丹達拉神廟（哈托爾）',26.1417,32.6702,'供奉哈托爾，天花板彩繪保存良好。',{ticket:300,hours:H('07:00','16:00'),link:U('DandarahTemple'),extras:[['地下墓室',null,'官網未列，待確認'],['頂樓（屋頂）',null,'官網未列，待確認']]});
+A('sohag','阿拜多斯神廟（塞提一世）',26.1850,31.9190,'浮雕精美，有阿拜多斯王表。',{ticket:260,hours:H('07:00','16:00'),link:U('AbydosTemple')});
 A('luxor','哈布城神廟',25.7194,32.6003,'拉美西斯三世葬祭神廟，浮雕保存完整。',{ticket:220,hours:HV,link:U('MedinetHabu')});
 A('luxor','拉美西斯二世神廟（Ramesseum）',25.7279,32.6104,'拉美西斯二世的葬祭神廟。',{ticket:220,hours:HV,link:U('Ramesseum')});
 A('luxor','帝王谷',25.7402,32.6014,'新王國時期法老陵墓區。',{ticket:750,hours:HV,link:U('ValleyOfKings'),extras:[['加價墓穴（如圖坦卡門墓、塞提一世墓等）',null,'官網未列，待確認']]});
@@ -311,6 +309,7 @@ A('sinai','懸崖酒吧',28.5000,34.5000,'位置待確認。');
 A('red','吉夫頓島（赫爾格達）',27.1000,33.9700,'浮潛與海灘。');
 A('red','穆罕默德角國家公園',27.7333,34.2500,'珊瑚礁與潛水點。');
 A('red','納馬灣（沙姆沙伊赫）',27.9150,34.3270,'海灘、餐廳與潛水中心。');
+A('matruh','馬特魯海灘（Marsa Matruh）',31.3543,27.2373,'地中海沿岸的海灘度假城市，座標為市區約略位置；景點內容請自行補充。');
 /* --- 機場（代碼：[名稱, 時區 UTC+]）。CAI 時區依季節自動切換 --- */
 const AP={TPE:['桃園國際機場',8],HKG:['香港國際機場',8],BKK:['素萬那普機場',7],DXB:['杜拜國際機場',4],AUH:['阿布達比機場',4],DOH:['哈馬德國際機場',3],IST:['伊斯坦堡機場',3],CAI:['開羅國際機場',2]};
 const AIRPORTS=[['CAI','開羅國際機場'],['LXR','路克索國際機場'],['ASW','亞斯文國際機場'],['HRG','赫爾格達國際機場'],['SSH','沙姆沙伊赫國際機場']];
@@ -346,7 +345,7 @@ const TOURS=[
 ['動力飛行傘','待確認','待確認',null,{desc:'從空中俯瞰地形的活動，地點與業者待確認。',image:'',link:''}],
 ['沙漠星空飯店升級','白沙漠/撒哈拉','1 晚',null,{desc:'把沙漠露營改住沙漠星空飯店，需另外加價，可在沙漠中看星空。',image:'',link:''}]];
 /* --- 店家與美食（以下為範例，請自行改成你要放的店家；沒有金額欄位） ---
-   每筆：{n:'店名', area:'區域', type:'類型', desc:'簡介（可用 \n 換行）', image:'照片（網址或 images 內檔名）', link:'相關連結'} */
+   每筆：{n:'店名', area:'區域', type:'類型', desc:'簡介（可用 \n 換行）', image:'照片（網址或 images 內檔名）', link:'相關連結', gmap:'Google 地圖連結或搜尋文字（不填就用「店名＋區域」搜尋）'} */
 const SHOPS=[
 {n:'Koshary Abou Tarek',area:'開羅',type:'平民美食',desc:'開羅知名的庫沙里（Koshari）專賣店，以米飯、通心粉、扁豆與番茄醬為主。',image:'',link:''},
 {n:'El Fishawy 咖啡館',area:'開羅・哈利利市集',type:'咖啡館',desc:'位於哈利利市集內的老字號咖啡館，可喝薄荷茶，晚上較熱鬧。',image:'',link:''},
@@ -397,7 +396,7 @@ const REFS=[
 const $=s=>document.querySelector(s),byId=i=>AT.find(a=>a.id==i);
 const KEY='egypt_v13',MEALS=['（未定）','機上餐','飯店內','當地餐廳','行程含餐','自理'],STAYS=['（未定）','飯店','河輪','臥舖火車','沙漠露營','沙漠星空飯店'];
 const mkDay=()=>({free:false,meal:['','',''],note:'',stay:'',stayName:'',items:[]});
-let S=JSON.parse(localStorage.getItem(KEY)||'null')||{wish:[],days:[mkDay(),mkDay(),mkDay()],ex:{},ph:[],tours:[],sv:{}};
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||{wish:[],days:[mkDay(),mkDay(),mkDay()],ex:{},tours:[],sv:{}};
 S.shops=S.shops||[];
 const mineIds=new Set(AT.filter(a=>MY_WISH.places.includes(a.name)).map(a=>a.id));
 const mineTours=new Set(TOURS.map((t,i)=>MY_WISH.tours.includes(t[0])?i:-1).filter(i=>i>=0));
@@ -410,7 +409,7 @@ const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));$('#bd')&&($('#bd').
 const fmt=n=>n==null?'待確認':n+' 埃鎊（約 NT$'+Math.round(n*SETTINGS.rate)+'）';
 const head=(t,s)=>`<h2 class="text-xl font-bold">${t}</h2><p class="sm mb-4">${s||''}</p>`;
 const dist=(a,b)=>{const r=Math.PI/180,x=(b.lat-a.lat)*r,y=(b.lng-a.lng)*r,h=Math.sin(x/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(y/2)**2;return 12742*Math.asin(Math.sqrt(h))};
-function cost(){let s=0,u=0;const add=p=>p==null?u++:s+=p;S.wish.map(byId).forEach(a=>{add(a.ticket);(S.ex[a.id]||[]).forEach(i=>add(a.extras[i][1]));S.ph.includes(a.id)&&add(a.photo[0])});S.tours.forEach(i=>add(TOURS[i][3]));return{s,u}}
+function cost(){let s=0,u=0;const add=p=>p==null?u++:s+=p;S.wish.map(byId).forEach(a=>{add(a.ticket);(S.ex[a.id]||[]).forEach(i=>add(a.extras[i][1]))});S.tours.forEach(i=>add(TOURS[i][3]));return{s,u}}
 const costTxt=()=>{const c=cost();return '費用估算：'+c.s+' 埃鎊（約 NT$'+Math.round(c.s*SETTINGS.rate)+'）'+(c.u?'，另有 '+c.u+' 項價格待確認，未計入':'')};
 const updCost=()=>document.querySelectorAll('.cost').forEach(e=>e.textContent=costTxt());
 /* 導覽 */
@@ -431,7 +430,7 @@ map=L.map('map',{maxZoom:19}).setView([27,31],6);
 const tl=L.tileLayer(BASEMAP[0],{attribution:BASEMAP[1],maxZoom:19}).addTo(map);
 let tileWarn=false;tl.on('tileerror',()=>{if(tileWarn)return;tileWarn=true;toast('地圖圖磚載入失敗，請檢查網路連線')});
 /* 繁體中文地名標註（縮放層級 9 以下顯示；放大後改看 OpenStreetMap 自己的標註）：[名稱, 緯度, 經度, 最小縮放層級, 樣式（sea 水域／cty 國家／空白 城市）]，可自行增修 */
-const LABELS=[['地中海',33.3,28.5,5,'sea'],['紅海',24.2,35.9,5,'sea'],['埃及',26.2,29.2,5,'cty'],['利比亞',26.5,22.5,5,'cty'],['蘇丹',20.8,30.3,5,'cty'],['沙烏地阿拉伯',27.5,38.5,5,'cty'],['尼羅河',26.6,31.6,6,'sea'],['納賽爾湖',22.7,32.4,7,'sea'],['西奈半島',29.0,33.7,6,'cty'],['開羅',30.04,31.24,5,''],['亞歷山卓',31.2,29.92,5,''],['路克索',25.7,32.64,6,''],['亞斯文',24.09,32.9,6,''],['阿布辛貝',22.34,31.62,7,''],['赫爾格達',27.26,33.81,6,''],['沙姆沙伊赫',27.91,34.33,6,''],['錫瓦',29.2,25.52,6,''],['巴哈利亞',28.35,28.87,7,''],['達哈布',28.5,34.51,7,''],['蘇伊士',29.97,32.55,7,'']];
+const LABELS=[['地中海',33.3,28.5,5,'sea'],['紅海',24.2,35.9,5,'sea'],['埃及',26.2,29.2,5,'cty'],['利比亞',26.5,22.5,5,'cty'],['蘇丹',20.8,30.3,5,'cty'],['沙烏地阿拉伯',27.5,38.5,5,'cty'],['尼羅河',26.6,31.6,6,'sea'],['納賽爾湖',22.7,32.4,7,'sea'],['西奈半島',29.0,33.7,6,'cty'],['開羅',30.04,31.24,5,''],['吉薩',29.98,31.13,8,''],['馬特魯',31.35,27.24,6,''],['索哈傑',26.56,31.69,7,''],['基納',26.16,32.72,7,''],['亞歷山卓',31.2,29.92,5,''],['路克索',25.7,32.64,6,''],['亞斯文',24.09,32.9,6,''],['阿布辛貝',22.34,31.62,7,''],['赫爾格達',27.26,33.81,6,''],['沙姆沙伊赫',27.91,34.33,6,''],['錫瓦',29.2,25.52,6,''],['巴哈利亞',28.35,28.87,7,''],['達哈布',28.5,34.51,7,''],['蘇伊士',29.97,32.55,7,'']];
 const lbl=LABELS.map(l=>L.marker([l[1],l[2]],{interactive:false,keyboard:false,icon:L.divIcon({className:'maplbl '+l[4],html:'<span>'+l[0]+'</span>',iconSize:[0,0]})}));
 const syncLbl=()=>LABELS.forEach((l,i)=>map.getZoom()>=l[3]&&map.getZoom()<=9?lbl[i].addTo(map):lbl[i].remove());
 map.on('zoomend',syncLbl);syncLbl();
@@ -447,38 +446,31 @@ function rPills(){$('#pills').innerHTML=`<button class="pill ${rf?'':'on'}" oncl
 function setRf(k){rf=k;rPills();applyRf();rList();const l=AT.filter(a=>!k||a.region==k).map(a=>[a.lat,a.lng]);l.length&&$('#mapbox').style.display!='none'&&map.fitBounds(l,{padding:[40,40],maxZoom:k?9:6})}
 function mode(m){$('#mapbox').style.display=m=='map'?'':'none';$('#listbox').style.display=m=='map'?'none':'';$('#bm').className='mbtn'+(m=='map'?' on':'');$('#bl').className='mbtn'+(m=='map'?'':' on');m=='map'?map.invalidateSize():rList()}
 function goMap(id){mode('map');pick(id);setTimeout(()=>{map.invalidateSize();map.setView([byId(id).lat,byId(id).lng],9)},60);window.scrollTo(0,0)}
-const extHtml=a=>a.extras.map((e,i)=>`<label class="block sm" style="color:var(--tp)"><input type="checkbox" ${(S.ex[a.id]||[]).includes(i)?'checked':''} onchange="tglEx('${a.id}',${i})"> <span class="tag">加價</span> ${e[0]}：${fmt(e[1])}${e[2]?'（'+e[2]+'）':''}</label>`).join('')+
- `<label class="block sm" style="color:var(--tp)"><input type="checkbox" ${S.ph.includes(a.id)?'checked':''} onchange="tglPh('${a.id}')"> 📷 拍照／攝影許可：${fmt(a.photo[0])}${a.photo[1]?'（'+a.photo[1]+'）':''}</label>`;
+const extHtml=a=>a.extras.map((e,i)=>`<label class="block sm" style="color:var(--tp)"><input type="checkbox" ${(S.ex[a.id]||[]).includes(i)?'checked':''} onchange="tglEx('${a.id}',${i})"> <span class="tag">加價</span> ${e[0]}：${fmt(e[1])}${e[2]?'（'+e[2]+'）':''}</label>`).join('');
 const tkt=a=>a.ticket===0?'含在主景點票價內':fmt(a.ticket);
 const bdg=a=>`<span class="badge" style="background:${REGIONS[a.region][1]}22;color:${REGIONS[a.region][1]}">${REGIONS[a.region][0]}</span>`;
-/* 景點照片：優先用 image 欄位；沒有就自動取維基百科縮圖（wiki 欄位） */
-const IMGC=JSON.parse(localStorage.getItem('egypt_img')||'{}');
-const big=u=>u.replace(/\/\d+px-/,'/640px-');
-async function wikiImg(a){if(a.image)return a.image;if(IMGC[a.id])return IMGC[a.id];
- for(const t of (a.wiki||'').split('|').filter(Boolean)){try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t.replace(/ /g,'_')));if(!r.ok)continue;const j=await r.json(),u=j.thumbnail&&j.thumbnail.source;if(u){IMGC[a.id]=big(u);localStorage.setItem('egypt_img',JSON.stringify(IMGC));return IMGC[a.id]}}catch(e){}}
- return ''}
+/* 景點照片：只讀 image 欄位（沒填顯示「尚無照片」） */
 const imgTag=(u,n)=>`<img src="${u}" alt="${n}" loading="lazy" onerror="this.parentNode.textContent='📷 照片無法載入，請在資料區的 image 欄位換成其他網址'">`;
-const photoHtml=(a,st)=>{const u=a.image||IMGC[a.id];return `<div class="ph" data-ph="${a.id}" style="${st}">${u?imgTag(u,a.name):'📷 照片載入中…'}</div>`};
-function loadPhotos(l){l.forEach(a=>{if(a.image||IMGC[a.id])return;wikiImg(a).then(u=>document.querySelectorAll('[data-ph="'+a.id+'"]').forEach(el=>el.innerHTML=u?imgTag(u,a.name):'📷 尚無照片<br>可在資料區的 image 欄位填入網址'))})}
+const detailPhoto=a=>`<div class="phd">${a.image?`<img src="${a.image}" alt="${a.name}" onerror="this.parentNode.innerHTML='<div class=&quot;phn&quot;>📷 照片無法載入，請在資料區的 image 欄位換成其他網址</div>'">`:'<div class="phn">📷 尚無照片　可在資料區的 image 欄位填入</div>'}</div>`;
+const photoHtml=(a,st)=>`<div class="ph" style="${st}">${a.image?imgTag(a.image,a.name):'📷 尚無照片　可在資料區的 image 欄位填入'}</div>`;
 /* Google 地圖連結：有 gmap 欄位用它（完整網址或搜尋文字），沒有就用座標 */
 function gmapUrl(a){const q='https://www.google.com/maps/search/?api=1&query=';return a.gmap?(/^https?:/.test(a.gmap)?a.gmap:q+encodeURIComponent(a.gmap)):q+a.lat+','+a.lng}
 function pick(id){sel=id;rDetail();styleMk();const a=byId(id);$('#mapbox').style.display!='none'&&map.panTo([a.lat,a.lng])}
 function rDetail(){const t=$('#detail');if(!sel){t.innerHTML='<div class="empty">👈 點選地圖上的圖釘，或切換到列表模式，<br>即可查看景點介紹、照片與費用。</div>';return}
  const a=byId(sel),w=S.wish.includes(a.id);
- t.innerHTML=`<div class="mb-3 flex flex-wrap gap-2">${bdg(a)}${mineTag(mineIds.has(a.id))}</div>`+photoHtml(a,'height:210px;margin-bottom:1rem')+
+ t.innerHTML=`<div class="mb-3 flex flex-wrap gap-2">${bdg(a)}${mineTag(mineIds.has(a.id))}</div>`+detailPhoto(a)+
  `<h3 class="text-2xl font-bold">${a.name}</h3><p class="desc my-4">${a.desc}</p>
  <div class="oasis-subtle rounded-2xl p-4 space-y-1"><div>🎫 <b>基本門票（外國成人）</b><br>${tkt(a)}</div><div>🕒 <b>開放時間</b><br>${a.hours}</div></div>
  <div class="my-3 space-y-1">${extHtml(a)}</div>
  <p class="mb-3">${a.link?`<a target="_blank" href="${a.link}">🔗 官方連結（售票與資訊）</a>`:'<span class="sm">官方連結：待補</span>'}</p>
  <p class="mb-3"><a target="_blank" rel="noopener" href="${gmapUrl(a)}">🗺️ 在 Google 地圖開啟</a></p>
  <button class="${w?'btn-line':'btn-oasis'} w-full py-2.5" onclick="tglWish('${a.id}')">${w?'從願望清單移除':'✨ 加入願望清單'}</button>
- <p class="sm mt-4">價格與時間僅供參考，請以官方最新資訊為準。<br>照片預設取自維基百科，可在資料區的 image 欄位換成自己的照片。</p>`;loadPhotos([a])}
+ <p class="sm mt-4">價格與時間僅供參考，請以官方最新資訊為準。<br>景點照片請在資料區的 image 欄位填入。</p>`}
 function tglWish(id){const i=S.wish.indexOf(id),a=byId(id);i<0?(S.wish.push(id),toast('已加入願望清單：'+a.name)):S.wish.splice(i,1);S.days.forEach(d=>d.items=d.items.filter(x=>S.wish.includes(x)));save();sel&&rDetail();styleMk();cur==1&&rList();cur==3&&rWish();updCost()}
 function tglEx(id,i){const l=S.ex[id]||[],k=l.indexOf(i);k<0?l.push(i):l.splice(k,1);S.ex[id]=l;save();updCost()}
-function tglPh(id){const k=S.ph.indexOf(id);k<0?S.ph.push(id):S.ph.splice(k,1);save();updCost()}
 function rList(){const q=$('#fq').value.trim(),x=$('#fx').checked,w=$('#fw').checked;
  const l=AT.filter(a=>(!q||a.name.includes(q)||a.desc.includes(q))&&(!rf||a.region==rf)&&(!x||a.extras.length)&&(!w||S.wish.includes(a.id)));
- $('#lt').innerHTML=l.map(a=>{const on=S.wish.includes(a.id);return `<div class="oasis-subtle p-5 rounded-2xl flex flex-col justify-between"><div>${photoHtml(a,'height:170px;margin-bottom:1rem')}<div class="flex justify-between items-center gap-2"><span class="flex flex-wrap gap-2">${bdg(a)}${mineTag(mineIds.has(a.id))}</span>${a.extras.length?'<span class="tag">有加價</span>':''}</div><div class="font-bold text-lg mt-2">${a.name}</div><p class="sm mt-1 clamp3">${a.desc}</p><div class="sm mt-2" style="color:var(--tp)">🎫 ${a.ticket===0?'含主景點':fmt(a.ticket)}<br>🕒 ${a.hours}</div></div><div class="mt-3 pt-3 border-t border-[#EAE4DC] flex justify-between items-center"><a onclick="goMap('${a.id}')">📍 在地圖查看</a><button class="${on?'btn-line':'btn-oasis'}" onclick="tglWish('${a.id}')">${on?'已加入':'＋ 加入'}</button></div></div>`}).join('')||'<div class="empty md:col-span-3">沒有符合的景點，請調整搜尋或篩選條件。</div>';loadPhotos(l)}
+ $('#lt').innerHTML=l.map(a=>{const on=S.wish.includes(a.id);return `<div class="oasis-subtle p-5 rounded-2xl flex flex-col justify-between"><div>${photoHtml(a,'height:170px;margin-bottom:1rem')}<div class="flex justify-between items-center gap-2"><span class="flex flex-wrap gap-2">${bdg(a)}${mineTag(mineIds.has(a.id))}</span>${a.extras.length?'<span class="tag">有加價</span>':''}</div><div class="font-bold text-lg mt-2">${a.name}</div><p class="sm mt-1 clamp3">${a.desc}</p><div class="sm mt-2" style="color:var(--tp)">🎫 ${a.ticket===0?'含主景點':fmt(a.ticket)}<br>🕒 ${a.hours}</div></div><div class="mt-3 pt-3 border-t border-[#EAE4DC] flex justify-between items-center"><a onclick="goMap('${a.id}')">📍 在地圖查看</a><button class="${on?'btn-line':'btn-oasis'}" onclick="tglWish('${a.id}')">${on?'已加入':'＋ 加入'}</button></div></div>`}).join('')||'<div class="empty md:col-span-3">沒有符合的景點，請調整搜尋或篩選條件。</div>'}
 /* 飛航 */
 const mm=t=>{const p=t.split(':');return p[0]*60+ +p[1]};
 const tzc=(c,s)=>c=='CAI'?(s=='夏'?3:2):AP[c][1];
@@ -505,7 +497,7 @@ function rFlight(){const f=$('#ff')?$('#ff').value:season;season=f;
  if(!rows.length)h+='<div class="empty">此季節沒有資料，請改選「全部」。</div>';
  $('#pg2').innerHTML=h+`<div class="oasis-subtle rounded-2xl p-5 mt-6"><b>🛬 埃及國內機場代碼</b><br>${AIRPORTS.map(a=>a[0]+' '+a[1]).join('、')}</div></div>`}
 /* 願望清單 */
-function rWish(){let h=`<div class="oasis-card p-6">`+head('✨ 願望清單','依區域整理已加入的景點，可直接勾選加價項目與拍照許可');
+function rWish(){let h=`<div class="oasis-card p-6">`+head('✨ 願望清單','依區域整理已加入的景點，可直接勾選加價項目');
  if(!S.wish.length){$('#pg3').innerHTML=h+'<div class="empty">尚未加入景點<br>請到「景點地圖」點選圖釘，加入願望清單</div></div>';return}
  h+=`<button class="btn-line mb-4" onclick="if(confirm('清除全部願望清單？')){S.wish=[];S.days.forEach(d=>d.items=[]);save();styleMk();rWish()}">全部清除</button>`;
  for(const k in REGIONS){const l=S.wish.map(byId).filter(a=>a.region==k);if(!l.length)continue;
@@ -535,6 +527,9 @@ function rPlan(){const used=S.days.flatMap(d=>d.items),pool=S.wish.filter(x=>!us
  <div class="flex flex-wrap gap-2 mt-3 items-center"><span class="sm">🛏️ 住宿</span>${sel2(STAYS,d.stay,`setD(${i},'stay',this.value)`)}<input class="w-56" placeholder="住宿名稱" value="${d.stayName}" oninput="setD(${i},'stayName',this.value)"></div><textarea rows="4" class="w-full mt-3" style="display:block" placeholder="交通／備註（河輪、班機、臥舖火車、包車）" oninput="setD(${i},'note',this.value)">${esc(d.note)}</textarea></div>`});
  $('#pg4').innerHTML=h+`<button class="btn-terra" onclick="S.days.push(mkDay());save();rPlan()">＋ 新增一天</button></div></div>`}
 /* 自費行程 */
+const gq='https://www.google.com/maps/search/?api=1&query=';
+const mapBtn=u=>`<a class="btn-line" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="${u}" onclick="event.stopPropagation()">🗺️ Google 地圖</a>`;
+const shopMap=x=>x.gmap?(/^https?:/.test(x.gmap)?x.gmap:gq+encodeURIComponent(x.gmap)):gq+encodeURIComponent(x.n+' '+(x.area||''));
 const phBox=(u,n)=>`<div class="ph" style="height:${u?190:96}px;margin-bottom:1rem">${u?imgTag(IMG(u),n):'📷 尚無照片　可在資料區的 image 欄位填入'}</div>`;
 const linkBtn=u=>u?`<a class="btn-line" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="${u}" onclick="event.stopPropagation()">🔗 相關連結</a>`:'';
 const tgl=(arr,i)=>{const k=arr.indexOf(i);k<0?arr.push(i):arr.splice(k,1)};
@@ -547,7 +542,7 @@ function rTours(){const fd=S.days.filter(d=>d.free).length;
 function togShop(i){tgl(S.shops,i);save();rShops()}
 function rShops(){const n=S.shops.filter(i=>SHOPS[i]).length;
  $('#pg6').innerHTML=`<div class="oasis-card p-6"><div class="flex flex-wrap justify-between items-center gap-4 mb-5"><div>`+head('🍽️ 店家與美食','點擊卡片勾選想去的店家，勾選的項目會一併列入匯出。照片、介紹與連結可在資料區 SHOPS 修改。')+`</div><div class="px-5 py-3 rounded-2xl oasis-subtle text-right"><div class="sm">已勾選</div><div class="text-xl font-bold" style="color:var(--oasis)">${n} 家</div></div></div><div class="cardgrid">`+
- (SHOPS.map((x,i)=>{const on=S.shops.includes(i);return `<div onclick="togShop(${i})" class="cursor-pointer p-5 rounded-2xl border transition flex flex-col justify-between ${selCls(on)}"><div>${phBox(x.image,x.n)}<div class="flex justify-between items-start gap-3"><div><h3 class="font-bold text-lg">${x.n}</h3>${mineTag(mineShops.has(i))}</div>${selTag(on)}</div>${x.desc?`<p class="cdesc mt-2">${x.desc}</p>`:''}</div><div class="mt-4 pt-3 border-t border-[#EAE4DC]"><div class="sm">📍 ${x.area||'—'}${x.type?'　🍴 '+x.type:''}</div>${x.link?`<div class="mt-3">${linkBtn(x.link)}</div>`:''}</div></div>`}).join('')||'<div class="empty">還沒有店家資料，請在資料區 SHOPS 新增。</div>')+`</div></div>`}
+ (SHOPS.map((x,i)=>{const on=S.shops.includes(i);return `<div onclick="togShop(${i})" class="cursor-pointer p-5 rounded-2xl border transition flex flex-col justify-between ${selCls(on)}"><div>${phBox(x.image,x.n)}<div class="flex justify-between items-start gap-3"><div><h3 class="font-bold text-lg">${x.n}</h3>${mineTag(mineShops.has(i))}</div>${selTag(on)}</div>${x.desc?`<p class="cdesc mt-2">${x.desc}</p>`:''}</div><div class="mt-4 pt-3 border-t border-[#EAE4DC]"><div class="sm">📍 ${x.area||'—'}${x.type?'　🍴 '+x.type:''}</div><div class="mt-3 flex flex-wrap gap-2">${linkBtn(x.link)}${mapBtn(shopMap(x))}</div></div></div>`}).join('')||'<div class="empty">還沒有店家資料，請在資料區 SHOPS 新增。</div>')+`</div></div>`}
 /* 問卷與匯出 */
 const cb=(n,o)=>o.map(x=>`<label class="chk"><input type="checkbox" ${(S.sv[n]||[]).includes(x)?'checked':''} onchange="svc('${n}','${x}',this.checked)"> ${x}</label>`).join('');
 function svc(n,o,c){const a=(S.sv[n]||[]).filter(x=>x!=o);c&&a.push(o);S.sv[n]=a;save();pv()}
@@ -555,6 +550,7 @@ function svt(n,v){S.sv[n]=v;save();pv()}
 const tx=(n,p)=>`<input class="tin w-72 max-w-full" placeholder="${p}" value="${S.sv[n]||''}" oninput="svt('${n}',this.value)">`;
 function rSurvey(){$('#pg7').innerHTML=`<div class="no-print grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6"><div class="lg:col-span-7 oasis-card p-6 space-y-4">`+head('📝 旅遊需求問卷','填寫後會即時更新下方的預覽內容')+`
  <div><b>可接受出遊天數</b>　最少 <input type="number" min="1" class="tin w-20" value="${S.sv.dmin||''}" oninput="svt('dmin',this.value)"> 天　～　最多 <input type="number" min="1" class="tin w-20" value="${S.sv.dmax||''}" oninput="svt('dmax',this.value)"> 天</div>
+ <div><b>可接受自由日天數</b>　最少 <input type="number" min="0" class="tin w-20" value="${S.sv.fmin||''}" oninput="svt('fmin',this.value)"> 天　～　最多 <input type="number" min="0" class="tin w-20" value="${S.sv.fmax||''}" oninput="svt('fmax',this.value)"> 天　<span class="sm">（行程規劃目前標了 ${S.days.filter(d=>d.free).length} 天自由行日）</span></div>
  <div><b>可接受的出發月份</b>（可複選）<br>${cb('months',Array.from({length:12},(_,i)=>(i+1)+'月'))}<div class="sm mt-3 p-5 oasis-subtle rounded-2xl">📅 ${SETTINGS.ramadanNote}</div></div>
  <div><b>內陸交通方式</b><br>${cb('trans',['河輪','國內班機','臥舖火車','包車'])}</div>
  <div><b>飲食習慣</b><br>${cb('diet',['葷食','素食','不吃豬肉','清真'])} ${tx('allergy','過敏備註')}</div>
@@ -568,8 +564,8 @@ function rSurvey(){$('#pg7').innerHTML=`<div class="no-print grid grid-cols-1 lg
  <button class="w-full p-4 rounded-2xl bg-white border border-[#EAE4DC] hover:border-[#3B7A57] text-left" onclick="if(confirm('清除所有資料？')){localStorage.removeItem(KEY);location.reload()}"><b>🗑️ 清除所有資料</b><div class="sm">清空願望清單、行程與問卷</div></button></div></div>
  <div class="oasis-card p-6"><h3 class="no-print font-bold mb-2">👀 預覽</h3><pre id="pv" class="whitespace-pre-wrap" style="font-family:'Chiron GoRound TC',sans-serif"></pre></div>`;pv()}
 function buildText(){const v=S.sv,j=n=>(v[n]||[]).join('、'),L=[];
- L.push('Egypt 旅遊規劃','','【問卷】','可接受出遊天數：'+(v.dmin||v.dmax?(v.dmin||'？')+'～'+(v.dmax||'？')+' 天':'未填'),'可接受月份：'+(j('months')||'未填')+((v.months||[]).some(m=>m=='1月'||m=='2月')?'（注意：'+SETTINGS.ramadanNote+'）':''),'內陸交通：'+(j('trans')||'未填'),'飲食習慣：'+(j('diet')||'未填')+(v.allergy?'；過敏：'+v.allergy:''),'景點需求：'+(j('need')||'未填')+(v.needo?'、'+v.needo:''),'個人習慣：'+(j('habit')||'未填')+(v.habito?'；'+v.habito:''),'分房偏好：'+(j('room')||'未填')+(v.roomo?'；'+v.roomo:''),'','【願望清單】');
- S.wish.map(byId).forEach(a=>{const e=(S.ex[a.id]||[]).map(i=>a.extras[i][0]);L.push('- '+a.name+'（'+REGIONS[a.region][0]+'）'+(e.length?' 加價：'+e.join('、'):'')+(S.ph.includes(a.id)?' ＋拍照許可':''))});
+ L.push('Egypt 旅遊規劃','','【問卷】','可接受出遊天數：'+(v.dmin||v.dmax?(v.dmin||'？')+'～'+(v.dmax||'？')+' 天':'未填'),'可接受自由日天數：'+(v.fmin||v.fmax?(v.fmin||'？')+'～'+(v.fmax||'？')+' 天':'未填'),'可接受月份：'+(j('months')||'未填')+((v.months||[]).some(m=>m=='1月'||m=='2月')?'（注意：'+SETTINGS.ramadanNote+'）':''),'內陸交通：'+(j('trans')||'未填'),'飲食習慣：'+(j('diet')||'未填')+(v.allergy?'；過敏：'+v.allergy:''),'景點需求：'+(j('need')||'未填')+(v.needo?'、'+v.needo:''),'個人習慣：'+(j('habit')||'未填')+(v.habito?'；'+v.habito:''),'分房偏好：'+(j('room')||'未填')+(v.roomo?'；'+v.roomo:''),'','【願望清單】');
+ S.wish.map(byId).forEach(a=>{const e=(S.ex[a.id]||[]).map(i=>a.extras[i][0]);L.push('- '+a.name+'（'+REGIONS[a.region][0]+'）'+(e.length?' 加價：'+e.join('、'):''))});
  L.push('','【每日行程】');S.days.forEach((d,i)=>{L.push('Day '+(i+1)+(d.free?'（自由行）':'')+'：'+(d.items.map(x=>byId(x).name).join(' → ')||'未安排'),'  三餐：早 '+(d.meal[0]||'未定')+'／午 '+(d.meal[1]||'未定')+'／晚 '+(d.meal[2]||'未定'),'  住宿：'+((d.stay||'未定')+' '+d.stayName).trim()+(d.note?'；'+d.note:''))});
  L.push('','【自費行程】',S.tours.map(i=>TOURS[i][0]).join('、')||'無','','【店家與美食】',S.shops.filter(i=>SHOPS[i]).map(i=>{const x=SHOPS[i];return x.n+'（'+[x.area,x.type].filter(Boolean).join('／')+'）'}).join('、')||'無','','【自由行天數】'+S.days.filter(d=>d.free).length+' 天','',costTxt(),'','【許願與補充留言】',v.wish||'無','','※ 價格與時間僅供參考，請以官方最新資訊為準。');return L.join('\n')}
 const pv=()=>{$('#pv')&&($('#pv').textContent=buildText())};
@@ -595,19 +591,22 @@ function calBlocks(y,H,W){const out=[];let cur=null;
  cur&&out.push(cur);
  return out.filter(b=>b.length>=3&&b.some(d=>H[d])&&b[b.length-1]>=y+'-01-01')}
 const fd=d=>{const p=d.split('-');return (+p[1])+'/'+(+p[2])+'（週'+WK[udow(d)]+'）'};
+const LDAY=['初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
+function lunarOf(ds){let m=null;for(const x of (CAL.lunarMonths||[])){if(x[0]<=ds)m=x;else break}
+ if(!m)return{lbl:'',full:''};const day=Math.round((UD(ds)-UD(m[0]))/864e5)+1,dn=LDAY[day-1]||'';return{lbl:day==1?m[1]:dn,full:m[1]+dn}}
 function rCal(){const box=$('#cal');if(!box)return;const y=CAL.year,r=calcHol(y);
  if(!r){box.innerHTML=`<div class="oasis-card p-7"><div class="empty">${y} 年的農曆節日日期尚未建立，請在資料區的 CAL.lunar 補上。</div></div>`;return}
  const{H,W}=r,rm=CAL.ramadan,ms=S.sv.months||[];let months='';
  for(let m=1;m<=12;m++){const n=new Date(Date.UTC(y,m,0)).getUTCDate();let cells='<div></div>'.repeat(udow(y+'-'+p2(m)+'-01'));
-  for(let d=1;d<=n;d++){const ds=y+'-'+p2(m)+'-'+p2(d),w=udow(ds),h=H[ds];let c='cal-d',tip='';
+  for(let d=1;d<=n;d++){const ds=y+'-'+p2(m)+'-'+p2(d),w=udow(ds),h=H[ds];let c='cal-d',tip='';const lu=lunarOf(ds);
    if(h){c+=h.k=='sub'?' sub':' hol';tip=h.n}else if(W[ds]){c+=' wk';tip='補班：'+W[ds]}else if(w==0||w==6)c+=' we';
    if(rm&&ds>=rm[0]&&ds<=rm[1]){c+=' rm';tip+=(tip?'｜':'')+'埃及齋戒月（預估）'}
-   cells+=`<div class="${c}" title="${tip}">${d}${W[ds]?'<i>班</i>':''}</div>`}
+   cells+=`<div class="${c}" title="${tip?tip+'｜':''}農曆${lu.full}">${d}<small>${lu.lbl}</small>${W[ds]?'<i>班</i>':''}</div>`}
   const on=ms.includes(m+'月');
   months+=`<div class="oasis-subtle rounded-2xl" style="padding:1rem 1.1rem;${on?'border:2px solid var(--terra)':''}"><div class="flex justify-between items-center mb-2"><b class="text-lg">${m} 月</b>${on?'<span class="tag">可接受月份</span>':''}</div><div class="cal-grid">${WK.map(x=>`<div class="sm">${x}</div>`).join('')}${cells}</div></div>`}
  const list=Object.keys(H).sort().map(d=>`<div class="flex gap-3"><span style="min-width:7.5rem;color:var(--ts)">${d.slice(0,4)!=y?d.slice(0,4)+'/':''}${fd(d)}</span><span>${H[d].n}</span></div>`).join('');
  const bl=calBlocks(y,H,W).map(b=>{const nm=[...new Set(b.filter(d=>H[d]).map(d=>H[d].n.replace(/（[^）]*）/g,'')))].join('、');return `<div class="flex gap-3"><span style="min-width:15rem"><b>${fd(b[0])} ～ ${fd(b[b.length-1])}</b></span><span><b style="color:var(--terra)">${b.length} 天</b>　<span class="sm">${nm}</span></span></div>`});
- box.innerHTML=`<div class="oasis-card p-8"><div class="flex flex-wrap justify-between items-end gap-3 mb-4"><div><h2 class="text-xl font-bold">📅 ${y} 年行事曆　台灣放假日</h2><p class="sm">一次看整年，找出適合排長天數行程的連假與出發月份。滑過日期可看節日名稱。</p></div>
+ box.innerHTML=`<div class="oasis-card p-8"><div class="flex flex-wrap justify-between items-end gap-3 mb-4"><div><h2 class="text-xl font-bold">📅 ${y} 年行事曆　台灣放假日</h2><p class="sm">一次看整年，找出適合排長天數行程的連假與出發月份。日期下方為農曆；滑過日期可看節日名稱與農曆日。</p></div>
  <div class="flex flex-wrap gap-x-5 gap-y-2 sm"><span><span class="cal-d hol sw">1</span> 放假日</span><span><span class="cal-d sub sw">1</span> 補假</span><span><span class="cal-d wk sw">1</span> 補班</span><span><span class="cal-d rm sw">1</span> 埃及齋戒月（預估）</span><span><span class="cal-d we sw">1</span> 週末</span></div></div>
  <div class="cal-months">${months}</div>
  <div class="grid gap-6 mt-6" style="grid-template-columns:repeat(auto-fit,minmax(420px,1fr))"><div class="oasis-subtle rounded-2xl p-6"><b class="text-lg">🧳 連續 3 天以上的假期（共 ${bl.length} 個）</b><div class="mt-3 space-y-1" style="line-height:1.8">${bl.join('')}</div></div>
