@@ -87,6 +87,8 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .phd{border-radius:16px;overflow:hidden;background:var(--bg-subtle);border:1px solid var(--bd);margin-bottom:1rem}
 .phd img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;margin:0 auto}
 .phn{padding:1.4rem 1rem;text-align:center;color:var(--ts);font-size:15px;line-height:1.8}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;align-items:stretch}
+.exgrid button{height:100%;min-height:92px;display:block}
 .cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.25rem}
 .cdesc{white-space:pre-line;font-size:15.5px;line-height:1.85;color:var(--ts)}
 .cal-months{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.25rem}
@@ -168,8 +170,9 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 /* ============ 資料修改說明（所有可自行修改的地方都在這裡）============
  【1】SETTINGS（基本設定）
    rate         ：1 埃鎊約等於幾元新台幣（所有台幣金額由此換算）
+   usdRate      ：1 美金約等於幾元新台幣；null = 不換算，美金項目只顯示「美金另計」（美金永遠不會乘埃鎊匯率）
    maxPerDay    ：行程規劃每天景點數超過幾個就顯示「景點偏多」
-   homeText     ：首頁介紹文字（顯示在首頁的卡片框內，靠左對齊；可用 \n 換行）；留空 = 不顯示整個卡片
+   homeText     ：首頁介紹文字（顯示在首頁的卡片框內，卡片寬度與下方行事曆相同，文字靠左對齊；可用 \n 換行）；留空 = 不顯示整個卡片
    homeButton   ：卡片底部的按鈕文字；留空 = 不顯示按鈕
    ramadanNote  ：問卷裡的齋戒月說明文字（可自行改寫）
  【2】BASEMAP（地圖底圖）：目前為 OpenStreetMap，可放大到最大層級。
@@ -191,7 +194,8 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
    d（抵達比出發晚幾天）、fn（班號）。s 為班表季節：'冬'（約10月底～4月底，埃及 UTC+2）、'夏'（約4月底～10月底，UTC+3）、'' = 不明。
    整段中間時間不明但知道全程時，可填 ov:{dep,arr,d}。飛行時間、轉機停留、總時間由程式依時差自動計算。
  【5】AP（機場代碼：[名稱, 時區]）、AIRPORTS（埃及國內機場清單）
- 【6】TOURS（自費行程）：[名稱, 區域, 時長, 價格(埃鎊), {desc:'簡介', image:'照片（網址或 images 內檔名）', link:'相關連結'}]；價格填 null 顯示「待確認」，第 5 項可省略。
+ 【6】TOURS（自費行程）：[名稱, 區域, 時長, 價格（數字或 EGP(100) = 埃鎊；USD(100) = 美金；null = 待確認）, {desc:'簡介', image:'照片（網址或 images 內檔名）', link:'相關連結'}]；價格填 null 顯示「待確認」，第 5 項可省略。
+   價格幣別：數字／EGP(100) = 埃鎊（乘 SETTINGS.rate 換台幣）；USD(100) = 美金（有填 SETTINGS.usdRate 才換台幣，否則顯示「美金另計」）。景點票價與加價項目也可用同樣寫法。費用估算會把埃鎊與美金分開加總。
  【6-2】SHOPS（店家與美食）：{n:'店名', area:'區域', type:'類型', desc:'簡介（可用 \\n 換行）', image:'照片', link:'相關連結', gmap:'Google 地圖連結或搜尋文字；不填就不顯示 Google 地圖按鈕'}；沒有金額欄位，勾選的店家會列入匯出。範例資料請自行替換。
  【6-1】CAL（首頁行事曆）：year 年度；lunar 該年農曆節日的西曆日期；ramadan 埃及齋戒月起訖；extra 公告後的調整放假與補班。
    換年度時：改 year，並在 lunar 補上該年的四個日期（除夕、清明、端午、中秋）。放假日與補假由程式依法規自動推算。
@@ -211,6 +215,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
  【10】資料來源：票價與開放時間取自 egymonuments.com（查詢日 2026-12-04）；航班取自航空公司官網與航班資料網站。
    以上皆僅供參考，請以官方最新資訊為準。
  【11】版本紀錄
+   v19：首頁說明卡片與年曆同寬；自費行程價格支援美金（USD(100)）與埃鎊，費用估算與匯出文字分開顯示，新增 SETTINGS.usdRate；問卷與匯出改為上下單欄，匯出三個按鈕等寬等高並排（窄螢幕自動換行）。
    v18：新增防呆（載入時清掉過期的景點／自費／店家勾選、各分頁 try/catch，不再整頁空白）；列表模式圖片改自適應（最高 300px、不裁切）、簡介 6 行＋展開收合；店家只在有效網址時顯示連結與 Google 地圖按鈕、照片加高；移除 homeImage／homeTitle／imageBase 與相對圖片路徑；首頁說明文字改為卡片；左上 logo 換 Flaticon 圖示；問卷新增住宿需求；儲存鍵名改 egypt_v18。
        注意：新增或調整 TOURS／SHOPS 時，請加在最後面；插在中間會讓已存的勾選位置錯位。
    v17：修正自訂景點資料的語法錯誤（漏逗號、漏括號、引號錯位、gamp 拼字、已移除的 WIKI 殘留、/n 換行）；票價可填文字（免費等）且不計入金額；刪除重複的「未完成的方尖碑」；願望清單名稱對應新景點名稱；校正數個景點座標與 Google 地圖連結；儲存鍵名改 egypt_v17。
@@ -230,7 +235,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
    v5：修正標題與地圖；首頁底圖淡化；問卷新增可接受天數與月份、齋戒月說明。
    v4：Chiron GoRound TC 字體；去程／回程航班時間軸；景點照片；機上餐；分房與許願留言。
 ================================================== */
-const SETTINGS={rate:0.65,maxPerDay:5,homeText:'1.瀏覽景點、比較航班、拖拉排行程，最後輸出成 A4 規劃表。\n 2.2027年起落地簽證為33美金。當地旅遊旺季為10-5月，淡季為6-9月。聖誕節、春節、復活節假期皆為遊客很多的時候\n 3.景點目前顯示的是我個人的願望清單，可自行全部清除，再加入自己想去的景點進來。',homeButton:'開始規劃 ➔',
+const SETTINGS={rate:0.65,usdRate:null,maxPerDay:5,homeText:'1.瀏覽景點、比較航班、拖拉排行程，最後輸出成 A4 規劃表。\n 2.2027年起落地簽證為33美金。當地旅遊旺季為10-5月，淡季為6-9月。聖誕節、春節、復活節假期皆為遊客很多的時候\n 3.景點目前顯示的是我個人的願望清單，可自行全部清除，再加入自己想去的景點進來。',homeButton:'開始規劃 ➔',
  ramadanNote:'2028 年齋戒月預計 1/28（五）開始，約 2/25～2/26 結束，之後為開齋節（約 2/26～2/27 起連休數天）。實際日期由埃及宗教機構 Dar al-Ifta 依觀月結果公告，可能前後差 1 天。齋戒月期間日間多數餐廳與咖啡館休息或營業縮短，古蹟開放時間也可能調整，行前請再查官網。'};
 /* 首頁行事曆：台灣放假日依《紀念日及節日實施條例》（114/5/28 公布）推算。
    year   ：顯示的年度
@@ -340,14 +345,15 @@ const FLIGHTS=[
 {r:1,air:'卡達航空 Qatar Airways',s:'',legs:[{a:'CAI',b:'DOH',dep:N,arr:N,d:0},{a:'DOH',b:'TPE',dep:N,arr:N,d:1}],ov:N,note:'班次與時間待確認'},
 {r:1,air:'阿提哈德航空 Etihad',s:'',legs:[{a:'CAI',b:'AUH',dep:N,arr:N,d:0},{a:'AUH',b:'TPE',dep:N,arr:N,d:1}],ov:N,note:'班次與時間待確認'},
 {r:1,air:'卡達航空＋國泰航空（2 轉）',s:'',legs:[{a:'CAI',b:'DOH',dep:N,arr:N,d:0},{a:'DOH',b:'HKG',dep:N,arr:N,d:1},{a:'HKG',b:'TPE',dep:N,arr:N,d:0}],ov:N,note:'班次與時間待確認'}];
-/* --- 自費行程：[名稱, 區域, 時長, 價格(埃鎊), {desc:'簡介', image:'照片（網址或 images 內檔名）', link:'相關連結'}]，第 5 項可省略 --- */
+const USD=v=>({v:v,c:'USD'}),EGP=v=>({v:v,c:'EGP'});/* 價格寫法：USD(100) = 100 美金；EGP(100) 或直接寫 100 = 100 埃鎊；null = 待確認 */
+/* --- 自費行程：[名稱, 區域, 時長, 價格（數字或 EGP(100) = 埃鎊；USD(100) = 美金；null = 待確認）, {desc:'簡介', image:'照片（網址或 images 內檔名）', link:'相關連結'}]，第 5 項可省略 --- */
 const TOURS=[
 ['熱氣球','路克索','約 45 分鐘（凌晨出發）',100,{desc:'日出時搭乘熱氣球，從空中俯瞰尼羅河、西岸農田與帝王谷一帶。需凌晨出發，天氣與風向會影響是否起飛。',image:'https://lh3.googleusercontent.com/grass-cs/AL4_8WjToPGeraZHFDVwDr5C_9wuJX28k_E4uliBrEEDplG-deXK2xgnEafiojDJ8APi2QH0oHoODOcuNmVj-cMwORy9vnYqNWrNFFqNpE2h0vwAY5Lyy7qiIFdItk9rD4NsNgbNC9tb3w=s3072-v1',link:''}],
 ['尼羅河晚餐遊船','開羅','約 2 小時',null,{desc:'夜間搭船遊覽尼羅河，船上供應晚餐，部分行程附表演。',image:'https://instagram.fkhh1-1.fna.fbcdn.net/v/t51.71878-15/893975043_1797712631447754_8234183168702873113_n.png?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDAyNzMwNTQwOTQzMDg4MzUxNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMzEwNC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0hWZ0cifQ%3D%3D&_nc_ohc=XkghB2IaWCQQ7kNvwHVf1fo&_nc_oc=AdqCoc4su_2bOkVQ-Y_MLOdNXjZP-VOdmTyJUtTjcq2f0PmuQoo5o1sdBFZhURaEO9k&_nc_zt=23&_nc_ht=instagram.fkhh1-1.fna&_nc_gid=Lm20PSimF6_7hEk8ZHRCEQ&_nc_ss=7b7a8&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQXZ-VMOPQHYqC6TsaiQJ0PKWM2nTsZVzcwPjCU-7nXg8Q&oe=6B330A70',link:'https://cafelluca.com/'}],
 ['阿布辛貝日出遊船行程','阿布辛貝','半天（凌晨出發）',null,{desc:'前一天在當地住宿，早晨參觀拉美西斯二世神殿。',image:'https://lh3.googleusercontent.com/gpms-cs-s/AOkcUvMwOo5CpApNBnn6-_AxujdRbA4SKGs-53j9jHXB_qGxNko3DGbmXQkDyjlOynvZDnHNOBLIBrHaTgwB05KlCWso-YMO4OABeWe7zE6w_VEmvnDpW-p-d5CTvth4xpRlhdikJpOClBmfTPH_=s3072-v1',link:''}],
 ['阿布辛貝夜間聲光秀','阿布辛貝','約 1 小時',null,{desc:'夜間在神殿前以燈光與旁白介紹神殿歷史，場次與語言請事先確認。',image:'https://www.natgeomedia.com/wp-content/uploads/2015/09/12.jpg',link:''}],
 ['卡納克聲光秀','路克索','約 1 小時',null,{desc:'夜晚在卡納克神廟內以燈光與旁白串聯各區建築，場次與語言請事先確認。',image:'https://d2mgzmtdeipcjp.cloudfront.net/files/good/2026/10/14/17919138512278.jpg',link:''}],
-['沙漠吉普車','白沙漠/錫瓦','半天～1 天',null,{desc:'搭乘越野吉普車穿越沙漠與沙丘，常見於白沙漠與錫瓦行程。',image:'',link:''}],
+['沙漠吉普車','白沙漠/錫瓦','半天～1 天',null,{desc:'搭乘越野吉普車穿越沙漠與沙丘，常見於白沙漠與錫瓦行程。',image:'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6eJQiKVR-m5oV4WjKNhgh3PbI2UiMs3skybot47qzCKftNriRDjDrIa15u2r-wA0qNBI0dKknBt695RLj6_ABaOukNK4iC00vYht5l9B_vmaPx-IU971px0dNbWMGPwk4ivFBfUg=s3072-v1',link:''}],
 ['潛水','紅海','半天',null,{desc:'紅海以珊瑚礁與清澈海水聞名，赫爾格達與沙姆沙伊赫都有潛水中心。',image:'https://lh3.googleusercontent.com/gpms-cs-s/AOkcUvO-3G1WhQsac6k2pYzIFUr372a7wrmd1v4ytu_e7d1mR5lBvFiHECMb3d7AVuj6H7JWZu83UHi21bQxhEpdSd-_oYGK1yfInw99stCtpmLREbO_1xFc6rFBZNElTmQ8K7NoRyv8PuFZJgv6=s1024-v1',link:''}],
 ['西奈山看日出','西奈半島','半天',null,{desc:'夜間攀登看日出',image:'https://lh3.googleusercontent.com/gpms-cs-s/AOkcUvMUqUtD5iHp9h-IgIUkYNx7dKc3eURDgF-LtiZY0wJBwNGHb74r2iLgghJ8abbzU-GgbG3UuuDlNpDP0H0BhFAjdR_ng4jdQo2KbvwHjkdgvldliDkcBSR3XBjsb7-ukFBcND51kQ=s2048-v1',link:''}],
 ['騎駱駝體驗','開羅/吉薩','約 25 分鐘',null,{desc:'在吉薩金字塔區騎駱駝繞行，可拍到金字塔與沙漠的合照。',image:'https://lh3.googleusercontent.com/gpms-cs-s/AOkcUvM9f7BMAOqI_29k6S79_pEb5YY82s8-NNqbFDzg0VTOU2YYcnB6U25paYdZaU9hReMeAtyl4dri_g1twQimpi-ypwRJKDGpFCcIYYxEb_MDHOEE0gpg5u1MXwIf4ORkkgR8sJJ6=s2048-v1',link:''}],
@@ -362,10 +368,10 @@ const SHOPS=[
 {n:'米布丁 Roz Bel Laban', area:'全區', type:'平民美食', desc:'傳統的埃及甜品，口感濃郁綿密，可以熱食也能冷藏後吃。', image:'https://egypttourmagic.com/wp-content/uploads/2025/04/Roz-Bel-Laban.jpg'},
 {n:'洛神花茶 Karkadeh (Hibiscus Tea)', area:'全區', type:'平民美食', desc:'埃及與蘇丹一帶的洛神花茶在當地很普及（婚禮或日常冷泡都很常見），茶湯偏深紅、酸度明顯，不含咖啡因，也常搭配糖、薑、肉桂或丁香平衡酸味。', image:'https://egypttourmagic.com/wp-content/uploads/2025/04/Karkadeh-Hibiscus-Tea.jpg.webp'},
 {n:'甘蔗汁 Qasab (Sugarcane Juice)', area:'全區', type:'平民美食', desc:'街頭小販販售的新鮮甘蔗汁。香甜爽口消暑', image:'https://egypttourmagic.com/wp-content/uploads/2025/04/Qasab-Sugarcane-Juice.jpg.webp'},
-{n:'埃及炸蠶豆餅 Taameya', area:'全區', type:'平民美食', desc:'不同於中東其他地區普遍使用鷹嘴豆（Chickpeas）製作法拉費，道地的埃及 Ta ameya 是以去皮蠶豆（Fava Beans）為基底', image:'https://silkroadrecipes.com/wp-content/uploads/2024/01/Egyptian-Falafel-Taameya-square-800x800.jpg'},
+{n:'埃及炸蠶豆餅 Taameya', area:'全區', type:'平民美食', desc:'不同於中東其他地區普遍使用鷹嘴豆（Chickpeas）製作法拉費，道地的埃及 Ta ameya 是以去皮蠶豆（Fava Beans）為基底', image:'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb41IR_3gKabd1WP687RaSjKOBZzOXiAka5a6ww51ek0cto922VJbARfONhQcNXQOr2P36-Li8dX_XmUeArH0wN9uAlKf-AGTxpe3Z-bdbGRmPEcwk_jlVoTc-PH8xX3-uUAgcA=s2048-v1'},
 {n:'鳥舌湯 Lisan Asfour', area:'全區', type:'平民美食', desc:'是麵粉捏成小小橢圓形，因為長得很像鳥舌，所以名位鳥舌湯。', image:'https://easymediterraneandishes.com/wp-content/uploads/2026/05/garnishing-hot-egyptian-orzo-soup-with-parsley.jpg'},
 {n:'阿拉伯烤肉 Kebab', area:'全區', type:'平民美食', desc:'是指將經過香料醃製的肉類（以羊肉、牛肉、雞肉為主，嚴格遵循清真規範不含豬肉）以炭火燒烤而成的料理統稱。', image:'https://yuartheworld.com/wp-content/uploads/2023/08/092008-scaled.jpg'},
-{n:'Koshary Abou Tarek',area:'開羅',type:'平民美食',desc:'開羅知名的庫沙里（Koshari）專賣店，以米飯、通心粉、扁豆與番茄醬為主。',image:'https://scontent.fkhh1-1.fna.fbcdn.net/v/t39.30808-6/489430217_1066477025510101_2066480937682576967_n.jpg?stp=dst-jpg_tt6&cstp=mx1280x1024&ctp=s1280x1024&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=yfCB6zL2vqQQ7kNvwELP2C7&_nc_oc=Adq3hmq-BF8HrISyuH5QKhZI1XHvikkZNQNzIshZD2F-HJZutUUQTBjYRZxxB4DF2i8&_nc_zt=23&_nc_ht=scontent.fkhh1-1.fna&_nc_gid=2HIodOX0CXQixMCmWpt6Sw&_nc_ss=7b3a8&oh=00_AQV3f-mOFmz6jfO9m0NzeutEB-DO3LVi6AhM2wr4LQWARA&oe=6B2E9373',link:'https://www.koshary-aboutarek.com/en',gmap:'https://www.google.com/maps/place/Koshary+Abou+Tarek/@30.0501311,31.2377671,17z/data=!3m1!4b1!4m6!3m5!1s0x145840c0d951113d:0x3cd085938aad3157!8m2!3d30.0501311!4d31.2377671!16s%2Fg%2F11cmb114gj?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D'},
+{n:'Koshary Abou Tarek',area:'開羅',type:'平民美食',desc:'開羅知名的庫沙里（Koshari）專賣店，以米飯、通心粉、扁豆與番茄醬為主。',image:'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6VEyMOlS_kOCmmw_Gti0wuw7ba8KjGKjhIR-TgNXvEljmemoOW5Aq_sV-CgBUOQqmGZSreaRJFtjx4wSVG8bz9dqB676dBN-shToAtCnVmjbd8DBmrh7HOzMSfeRliJVmTbnEtIy4ioJQr=s3072-v1',link:'https://www.koshary-aboutarek.com/en',gmap:'https://www.google.com/maps/place/Koshary+Abou+Tarek/@30.0501311,31.2377671,17z/data=!3m1!4b1!4m6!3m5!1s0x145840c0d951113d:0x3cd085938aad3157!8m2!3d30.0501311!4d31.2377671!16s%2Fg%2F11cmb114gj?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D'},
 {n:'El Fishawy 咖啡館',area:'開羅・哈利利市集',type:'咖啡館',desc:'位於哈利利市集內的最古老的咖啡館之一，可喝薄荷茶，晚上較熱鬧。',image:'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5xj3xb109t1e3gAYoSaouTUw-NCailSDh0-yBZe10-dKgHhXejPSo4dpvK7cXHI76rr5QJJqY5vWALlNnEc-r_QmTFKDOZgnywIsprj0KNzE9vZ2Bd8hodTgjXDkvTBztszBc_5pyB6Z0=s2048-v1',link:'',gmap:'https://www.google.com/maps/place/El+Fishawy+Cafe/@30.0475199,31.2623648,21z/data=!4m6!3m5!1s0x14583f600025b819:0xafc21152ed3389d1!8m2!3d30.0474315!4d31.262338!16s%2Fg%2F1tdv9l30?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D'},
 {n:'Naguib Mahfouz Café',area:'開羅・哈利利市集',type:'咖啡館',desc:'位於哈利利市集內的咖啡餐廳，是埃及的諾貝爾文學獎得主納吉布·馬哈福茲，生前最愛去的餐廳',image:'https://ansam518.wordpress.com/wp-content/uploads/2011/01/naguib-mahfouz-01.jpg',link:'https://www.instagram.com/khanelkhalilirestaurant',gmap:'https://www.google.com/maps/place/Khan+El+Khalili+Restaurant+%26+Naguib+Mahfouz+Cafe/@30.0480758,31.2616222,20.25z/data=!4m6!3m5!1s0x1458409fe312f077:0x38ed746841b3f83!8m2!3d30.0480626!4d31.2616185!16s%2Fg%2F1tm9dgjw?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D'},
 {n:'Jordi bazar shop',area:'開羅・哈利利市集',type:'伴手小物店',desc:'位於哈利利市集內的明碼價格店',image:'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4_v_3X-qdB1I-w04K4uJDKn4q23JrBtQBlFoc0XmJ3W7XETNDbM8-6XT4JJDPxNFZn77ZMSOmUbKoYQoMMq1PgLGDWwiPS9LHIihvpAGL7ObaTfvI3bwkQGnX-Sz7ZB_lVQ4noaNSFhgGT=s1024-v1',gmap:'https://www.google.com/maps/place/Jordi+bazar+shop/@30.0479968,31.2611455,19z/data=!4m6!3m5!1s0x1458409ff0dd17e5:0x80e0863056d38a2!8m2!3d30.0479968!4d31.2615283!16s%2Fg%2F11c765mhcz?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D'},
@@ -451,11 +457,16 @@ const mineTag=on=>on?'<span class="mine">⭐ 我的願望清單</span>':'';
 let sel=null,map,cur=0,season='',rf='';
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)};
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));$('#bd')&&($('#bd').textContent=S.wish.length)};
-const fmt=n=>n==null?'待確認':typeof n==='string'?n:n+' 埃鎊（約 NT$'+Math.round(n*SETTINGS.rate)+'）';
+const money=(v,c)=>c==='USD'?'US$'+v+(SETTINGS.usdRate?'（約 NT$'+Math.round(v*SETTINGS.usdRate)+'）':'（美金另計）'):v+' 埃鎊（約 NT$'+Math.round(v*SETTINGS.rate)+'）';
+const fmt=n=>n==null?'待確認':typeof n==='string'?n:typeof n==='object'?(n.v==null?'待確認':money(n.v,n.c)):money(n,'EGP');
 const head=(t,s)=>`<h2 class="text-xl font-bold">${t}</h2><p class="sm mb-4">${s||''}</p>`;
 const dist=(a,b)=>{const r=Math.PI/180,x=(b.lat-a.lat)*r,y=(b.lng-a.lng)*r,h=Math.sin(x/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(y/2)**2;return 12742*Math.asin(Math.sqrt(h))};
-function cost(){let s=0,u=0;const add=p=>{if(p==null)u++;else if(typeof p==='number')s+=p};S.wish.map(byId).filter(Boolean).forEach(a=>{add(a.ticket);(S.ex[a.id]||[]).forEach(i=>a.extras[i]&&add(a.extras[i][1]))});S.tours.forEach(i=>TOURS[i]&&add(TOURS[i][3]));return{s,u}}
-const costTxt=()=>{const c=cost();return '費用估算：'+c.s+' 埃鎊（約 NT$'+Math.round(c.s*SETTINGS.rate)+'）'+(c.u?'，另有 '+c.u+' 項價格待確認，未計入':'')};
+function cost(){let s=0,d=0,u=0;const add=p=>{if(p==null)u++;else if(typeof p==='number')s+=p;else if(typeof p==='object'){if(p.v==null)u++;else if(p.c==='USD')d+=p.v;else s+=p.v}};S.wish.map(byId).filter(Boolean).forEach(a=>{add(a.ticket);(S.ex[a.id]||[]).forEach(i=>a.extras[i]&&add(a.extras[i][1]))});S.tours.forEach(i=>TOURS[i]&&add(TOURS[i][3]));return{s,d,u}}
+const costTxt=()=>{const c=cost(),r=SETTINGS.rate,ur=SETTINGS.usdRate,p=[];
+ if(c.s>0||c.d==0)p.push(c.s+' 埃鎊（約 NT$'+Math.round(c.s*r)+'）');
+ if(c.d>0)p.push('US$'+c.d+(ur?'（約 NT$'+Math.round(c.d*ur)+'）':'（美金另計）'));
+ let t='費用估算：'+p.join('＋');if(c.s>0&&c.d>0&&ur)t+='，合計約 NT$'+Math.round(c.s*r+c.d*ur);
+ return t+(c.u?'，另有 '+c.u+' 項價格待確認，未計入':'')};
 const updCost=()=>document.querySelectorAll('.cost').forEach(e=>e.textContent=costTxt());
 /* 導覽 */
 const TABS=['🏠 首頁','📍 景點地圖','✈️ 飛航資訊','✨ 願望清單','📅 行程規劃','🐫 自費行程','🍽️ 店家與美食','📝 問卷與匯出'];
@@ -467,7 +478,7 @@ function show(i){cur=i;try{sanitize()}catch(e){console.error('sanitize',e)}
 /* 首頁 */
 $('#pg0').innerHTML=`<div id="hero" style="padding:1.5rem 0 1rem"></div><div id="cal" class="mt-6"></div>`;
 {const h=$('#hero'),T=SETTINGS;
- if(T.homeText||T.homeButton){const c=document.createElement('div');c.className='oasis-card max-w-3xl mx-auto';c.style.cssText='max-width:48rem;padding:2rem 2.25rem';
+ if(T.homeText||T.homeButton){const c=document.createElement('div');c.className='oasis-card';c.style.cssText='width:100%;padding:2rem';
   if(T.homeText){const p=document.createElement('p');p.className='text-left';p.textContent=T.homeText;p.style.cssText='white-space:pre-line;font-size:18px;line-height:1.95;color:var(--tp);text-align:left';c.appendChild(p)}
   if(T.homeButton){const w=document.createElement('div');w.className='text-center';w.style.marginTop='1.75rem';const e=document.createElement('button');e.className='btn-terra text-lg';e.textContent=T.homeButton;e.onclick=()=>show(1);w.appendChild(e);c.appendChild(w)}
   h.appendChild(c)}else h.style.display='none'}
@@ -597,27 +608,27 @@ const cb=(n,o)=>o.map(x=>`<label class="chk"><input type="checkbox" ${(S.sv[n]||
 function svc(n,o,c){const a=(S.sv[n]||[]).filter(x=>x!=o);c&&a.push(o);S.sv[n]=a;save();pv()}
 function svt(n,v){S.sv[n]=v;save();pv()}
 const tx=(n,p)=>`<input class="tin w-72 max-w-full" placeholder="${p}" value="${S.sv[n]||''}" oninput="svt('${n}',this.value)">`;
-function rSurvey(){$('#pg7').innerHTML=`<div class="no-print grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6"><div class="lg:col-span-7 oasis-card p-6 space-y-4">`+head('📝 旅遊需求問卷','填寫後會即時更新下方的預覽內容')+`
+function rSurvey(){$('#pg7').innerHTML=`<div class="no-print space-y-6 mb-6"><div class="oasis-card p-6 space-y-4">`+head('📝 旅遊需求問卷','填寫後會即時更新下方的預覽內容')+`
  <div><b>可接受出遊天數</b>　最少 <input type="number" min="1" class="tin w-20" value="${S.sv.dmin||''}" oninput="svt('dmin',this.value)"> 天　～　最多 <input type="number" min="1" class="tin w-20" value="${S.sv.dmax||''}" oninput="svt('dmax',this.value)"> 天</div>
  <div><b>可接受自由日天數</b>　最少 <input type="number" min="0" class="tin w-20" value="${S.sv.fmin||''}" oninput="svt('fmin',this.value)"> 天　～　最多 <input type="number" min="0" class="tin w-20" value="${S.sv.fmax||''}" oninput="svt('fmax',this.value)"> 天　<span class="sm">（行程規劃目前標了 ${S.days.filter(d=>d.free).length} 天自由行日）</span></div>
  <div><b>可接受的出發月份</b>（可複選）<br>${cb('months',Array.from({length:12},(_,i)=>(i+1)+'月'))}<div class="sm mt-3 p-5 oasis-subtle rounded-2xl">📅 ${SETTINGS.ramadanNote}</div></div>
  <div><b>內陸交通方式</b><br>${cb('trans',['河輪','國內班機','臥舖火車','包車'])}</div>
- <div><b>飲食習慣</b><br>${cb('diet',['葷食','素食','不吃牛肉','清真'])} ${tx('allergy','過敏備註')}</div>
+ <div><b>飲食習慣</b><br>${cb('diet',['葷食','素食','不吃牛肉','不吃羊肉','不吃雞肉','不吃辣','清真'])} ${tx('allergy','過敏備註')}</div>
  <div><b>景點需求</b><br>${cb('need',['歷史古蹟','潛水海灘','沙漠體驗','購物市集','攝影'])} ${tx('needo','其他')}</div>
  <div><b>個人習慣</b><br>${cb('habit',['早睡','怕吵(淺眠)','需按三餐'])} ${tx('habito','其他備註')}</div>
  <div><b>分房偏好與需求</b><br>${cb('room',['雙人房（兩小床 Twin）','雙人房（一大床 Double）','三人房加床','單人入住（願補房差）'])} ${tx('roomo','其他需求（如室友、樓層）')}</div>
  <div><b>住宿需求</b><br>${cb('lodge',['五星級飯店','想體驗河輪','民宿類型','可看到金字塔的飯店'])} ${tx('lodgeo','其他住宿需求')}</div>
  <div><b>大家的許願或補充留言</b><br><textarea rows="4" class="w-full mt-2" placeholder="想去的地方、想買的東西、想拍的照片、任何想提醒大家的事…" oninput="svt('wish',this.value)">${S.sv.wish||''}</textarea></div></div>
- <div class="lg:col-span-5 oasis-card p-6 oasis-subtle flex flex-col gap-3"><h2 class="text-xl font-bold">📤 匯出規劃明細</h2><p class="sm">預覽內容包含問卷、願望清單、每日行程、自費行程、自由行天數與費用估算。</p>
+ <div class="oasis-card p-6 oasis-subtle"><h2 class="text-xl font-bold">📤 匯出規劃明細</h2><p class="sm mb-4">預覽內容包含問卷、願望清單、每日行程、自費行程、自由行天數與費用估算。</p><div class="exgrid">
  <button class="w-full p-4 rounded-2xl bg-white border border-[#EAE4DC] hover:border-[#C86D51] text-left" onclick="window.print()"><b>🖨️ 列印／另存 PDF（A4）</b><div class="sm">瀏覽器列印視窗選擇「另存為 PDF」</div></button>
  <button class="w-full p-4 rounded-2xl bg-white border border-[#EAE4DC] hover:border-[#C59B27] text-left" onclick="navigator.clipboard.writeText(buildText()).then(()=>toast('已複製規劃文字 📋'))"><b>📋 複製文字</b><div class="sm">純文字格式，可貼到 LINE 或備忘錄</div></button>
- <button class="w-full p-4 rounded-2xl bg-white border border-[#EAE4DC] hover:border-[#3B7A57] text-left" onclick="if(confirm('清除所有資料？')){localStorage.removeItem(KEY);location.reload()}"><b>🗑️ 清除所有資料</b><div class="sm">清空願望清單、行程與問卷</div></button></div></div>
+ <button class="w-full p-4 rounded-2xl bg-white border border-[#EAE4DC] hover:border-[#3B7A57] text-left" onclick="if(confirm('清除所有資料？')){localStorage.removeItem(KEY);location.reload()}"><b>🗑️ 清除所有資料</b><div class="sm">清空願望清單、行程與問卷</div></button></div></div></div>
  <div class="oasis-card p-6"><h3 class="no-print font-bold mb-2">👀 預覽</h3><pre id="pv" class="whitespace-pre-wrap" style="font-family:'Chiron GoRound TC',sans-serif"></pre></div>`;pv()}
 function buildText(){const v=S.sv,j=n=>(v[n]||[]).join('、'),L=[];
  L.push('Egypt 旅遊規劃','','【問卷】','可接受出遊天數：'+(v.dmin||v.dmax?(v.dmin||'？')+'～'+(v.dmax||'？')+' 天':'未填'),'可接受自由日天數：'+(v.fmin||v.fmax?(v.fmin||'？')+'～'+(v.fmax||'？')+' 天':'未填'),'可接受月份：'+(j('months')||'未填')+((v.months||[]).some(m=>m=='1月'||m=='2月')?'（注意：'+SETTINGS.ramadanNote+'）':''),'內陸交通：'+(j('trans')||'未填'),'飲食習慣：'+(j('diet')||'未填')+(v.allergy?'；過敏：'+v.allergy:''),'景點需求：'+(j('need')||'未填')+(v.needo?'、'+v.needo:''),'個人習慣：'+(j('habit')||'未填')+(v.habito?'；'+v.habito:''),'分房偏好：'+(j('room')||'未填')+(v.roomo?'；'+v.roomo:''),'住宿需求：'+(j('lodge')||'未填')+(v.lodgeo?'；'+v.lodgeo:''),'','【願望清單】');
  S.wish.map(byId).filter(Boolean).forEach(a=>{const e=(S.ex[a.id]||[]).map(i=>(a.extras[i]||[])[0]).filter(Boolean);L.push('- '+a.name+'（'+REGIONS[a.region][0]+'）'+(e.length?' 加價：'+e.join('、'):''))});
  L.push('','【每日行程】');S.days.forEach((d,i)=>{L.push('Day '+(i+1)+(d.free?'（自由行）':'')+'：'+(d.items.map(x=>(byId(x)||{}).name).filter(Boolean).join(' → ')||'未安排'),'  三餐：早 '+(d.meal[0]||'未定')+'／午 '+(d.meal[1]||'未定')+'／晚 '+(d.meal[2]||'未定'),'  住宿：'+((d.stay||'未定')+' '+d.stayName).trim()+(d.note?'；'+d.note:''))});
- L.push('','【自費行程】',S.tours.filter(i=>TOURS[i]).map(i=>TOURS[i][0]).join('、')||'無','','【店家與美食】',S.shops.filter(i=>SHOPS[i]).map(i=>{const x=SHOPS[i];return x.n+'（'+[x.area,x.type].filter(Boolean).join('／')+'）'}).join('、')||'無','','【自由行天數】'+S.days.filter(d=>d.free).length+' 天','',costTxt(),'','【許願與補充留言】',v.wish||'無','','※ 價格與時間僅供參考，請以官方最新資訊為準。');return L.join('\n')}
+ L.push('','【自費行程】',S.tours.filter(i=>TOURS[i]).map(i=>'- '+TOURS[i][0]+'：'+fmt(TOURS[i][3])).join('\n')||'無','','【店家與美食】',S.shops.filter(i=>SHOPS[i]).map(i=>{const x=SHOPS[i];return x.n+'（'+[x.area,x.type].filter(Boolean).join('／')+'）'}).join('、')||'無','','【自由行天數】'+S.days.filter(d=>d.free).length+' 天','',costTxt(),'','【許願與補充留言】',v.wish||'無','','※ 價格與時間僅供參考，請以官方最新資訊為準。');return L.join('\n')}
 const pv=()=>{$('#pv')&&($('#pv').textContent=buildText())};
 /* 首頁行事曆：台灣放假日依《紀念日及節日實施條例》推算（資料在資料區的 CAL） */
 const UD=s=>{const p=s.split('-');return new Date(Date.UTC(+p[0],p[1]-1,+p[2]))};
